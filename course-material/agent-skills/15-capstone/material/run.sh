@@ -12,10 +12,10 @@ init)
   rm -rf $C $T; mkdir -p $C $T
   git -C ~/ai-projects/nightjar archive $FIRST | tar -x -C $C
   rm -rf $C/course-material
-  cd $C && git init -q && git add -A && git -c user.email=ambysan@gmail.com -c user.name="Ambreen Khan" commit -qm "S-117 first version" && uv sync -q
+  cd $C && git init -q && git add -A && git -c user.email=ambreen.khan@softwaretestingtrends.com -c user.name="Ambreen Khan" commit -qm "S-117 first version" && uv sync -q
   ;;
 dev)
-  cd $C && git -C ~/ai-projects/nightjar diff $2~1 $2 | git apply && git add -A && git -c user.email=ambysan@gmail.com -c user.name="Ambreen Khan" commit -qm "developer: $2" && git log --oneline -1
+  cd $C && git -C ~/ai-projects/nightjar diff $2~1 $2 | git apply && git add -A && git -c user.email=ambreen.khan@softwaretestingtrends.com -c user.name="Ambreen Khan" commit -qm "developer: $2" && git log --oneline -1
   ;;
 run)
   cd $C

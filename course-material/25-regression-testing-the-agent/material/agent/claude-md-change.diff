@@ -1,5 +1,5 @@
 commit 9492a3bc77cf22f9ef826bfa5e7752f171da7ad1
-Author: NightJar harness owner <ambysan@gmail.com>
+Author: NightJar harness owner <ambreen.khan@softwaretestingtrends.com>
 Date:   Mon Oct 5 22:30:15 2026 -0400
 
     CLAUDE.md: prompt changes need a real-model eval run; don't teach the mock

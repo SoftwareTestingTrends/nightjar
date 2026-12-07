@@ -10,7 +10,7 @@ init)
   rm -rf $C $T; mkdir -p $C $T
   git -C ~/ai-projects/nightjar archive lesson/handoffs | tar -x -C $C
   rm -rf $C/course-material
-  cd $C && git init -q && git add -A && git -c user.email=ambysan@gmail.com -c user.name="Ambreen Khan" commit -qm base && uv sync -q
+  cd $C && git init -q && git add -A && git -c user.email=ambreen.khan@softwaretestingtrends.com -c user.name="Ambreen Khan" commit -qm base && uv sync -q
   ;;
 fix)
   cd $C && git apply $H/fix-reimport.patch && git diff --stat

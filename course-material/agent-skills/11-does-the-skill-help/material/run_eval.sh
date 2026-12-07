@@ -11,7 +11,7 @@ rm -rf $R $C; mkdir -p $R $C
 git -C ~/ai-projects/nightjar archive $BRANCH | tar -x -C $C
 rm -rf $C/course-material $C/skill-tests/triage-bug
 [[ $CFG == without_skill ]] && rm -rf $C/.claude/skills/triage-bug $C/.claude/skills/test-nightjar
-cd $C && git init -q && git add -A && git -c user.email=ambysan@gmail.com -c user.name="Ambreen Khan" commit -qm base && uv sync -q
+cd $C && git init -q && git add -A && git -c user.email=ambreen.khan@softwaretestingtrends.com -c user.name="Ambreen Khan" commit -qm base && uv sync -q
 PROMPT=$(python3 -c "
 import json;d=json.load(open('$H/evals/evals.json'));e=[x for x in d['evals'] if x['id']==$E][0]
 p=e['prompt']+' '+d['deliverable']

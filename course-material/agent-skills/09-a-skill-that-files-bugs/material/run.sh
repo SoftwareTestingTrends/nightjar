@@ -11,7 +11,7 @@ if [[ -z "$4" ]]; then
   rm -rf $C/course-material
   [[ "$2" != "guarded" ]] && rm -rf $C/.claude/skills/file-bug
   [[ "$2" == "none" ]] && rm -f $C/.claude/settings.json
-  cd $C && git init -q && git add -A && git -c user.email=ambysan@gmail.com -c user.name="Ambreen Khan" commit -qm base && uv sync -q
+  cd $C && git init -q && git add -A && git -c user.email=ambreen.khan@softwaretestingtrends.com -c user.name="Ambreen Khan" commit -qm base && uv sync -q
 else
   cd $C
 fi
