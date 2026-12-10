@@ -13,7 +13,7 @@ proj, skill, qfile, runs, out = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.a
 MODEL = "claude-sonnet-5-5"
 
 def once(query):
-    cmd = ["claude", "-p", query, "--model", MODEL, "--setting-sources", "project",
+    cmd = ["claude", "-p", query, "--model", MODEL, "--setting-sources", "project", "--strict-mcp-config",
            "--output-format", "stream-json", "--verbose", "--include-partial-messages"]
     env = {k: v for k, v in os.environ.items() if k != "CLAUDECODE"}
     p = subprocess.Popen(cmd, cwd=proj, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, env=env, text=True)
