@@ -1,0 +1,15 @@
+{
+  "skill_name": "bug-title",
+  "evals": [
+    {
+      "id": 1, "name": "export-order",
+      "prompt": "/bug-title The CSV export lists the nights newest first, but story S-117 says oldest first. It happens whenever the diary has more than one night.",
+      "area": "[Export]"
+    },
+    {
+      "id": 2, "name": "nudge-time",
+      "prompt": "/bug-title The nudge panel says 22:15, but my usual bedtime is 23:30, so it should say 22:45.",
+      "area": "[Nudge]"
+    }
+  ]
+}
