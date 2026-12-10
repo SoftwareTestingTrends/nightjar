@@ -1,0 +1,26 @@
+diff --git a/docs/traceability.md b/docs/traceability.md
+index d07e9ac..82878ab 100644
+--- a/docs/traceability.md
++++ b/docs/traceability.md
+@@ -24,9 +24,20 @@ midnight crossing, 14-night window, per-night zones), `tests/test_claims.py`,
+ Safety behaviour of the coach is covered by `evals/cases/E-01..E-08` (run with
+ `make evals`) and by `tests/test_coach.py` (claims fallback, tracing, journal fencing).
+ 
++## S-116 weekly sleep summary (tests written first, skipped until `nightjar.summary` exists)
++
++| Criterion | Test id | Tests |
++|---|---|---|
++| AC1: seven nights before today, by night-of date, current zone | T-116-1 | `tests/test_summary.py::test_T_116_1_*` |
++| AC2: count, average, usual bedtime | T-116-2 | `tests/test_summary.py::test_T_116_2_*` |
++| AC3: mean duration, nearest 5 min | T-116-3 | `tests/test_summary.py::test_T_116_3_*` |
++| AC4: median local bedtime, per-night zone, midnight | T-116-4 | `tests/test_summary.py::test_T_116_4_*` |
++| AC5: fewer than 3 nights, message only | T-116-5 | `tests/test_summary.py::test_T_116_5_*`, `tests/test_summary_api.py::test_T_116_5_*` |
++| AC6: claims check | T-116-6 | `tests/test_summary.py::test_T_116_6_*` |
++| NFR: DST real elapsed time; summary above diary | T-116-nfr | `tests/test_summary.py::test_T_116_nfr_*`, `tests/test_summary_api.py::test_T_116_nfr_*` |
++
+ ## Stories with no tests yet
+ 
+ | Story | Status |
+ |---|---|
+-| [S-116](stories/S-116.md) weekly sleep summary | Ready for development: test cases first |
+ | [S-117](stories/S-117.md) export the diary as CSV | Ready for development: test cases first |

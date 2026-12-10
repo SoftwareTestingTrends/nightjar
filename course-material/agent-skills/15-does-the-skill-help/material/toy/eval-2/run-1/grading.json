@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "Starts with [Nudge]",
+      "passed": true,
+      "evidence": "[Nudge] Panel shows "
+    },
+    {
+      "text": "Says \"X instead of Y\"",
+      "passed": true,
+      "evidence": "[Nudge] Panel shows 22:15 instead of 22:45 for a usual bedtime of 23:30"
+    },
+    {
+      "text": "Is under 90 characters",
+      "passed": true,
+      "evidence": "71 characters"
+    },
+    {
+      "text": "Has none of \"broken\", \"doesn't work\" or \"issue\"",
+      "passed": true,
+      "evidence": "none found"
+    },
+    {
+      "text": "Is one line",
+      "passed": true,
+      "evidence": "1 line(s)"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

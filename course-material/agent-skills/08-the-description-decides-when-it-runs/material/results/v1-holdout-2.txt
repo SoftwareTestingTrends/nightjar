@@ -1,0 +1,9 @@
+G1   FAIL 0.00  first: ['Bash', 'Bash', 'Bash']  Sam's on holiday, can you prep the testing for the CSV export story?
+G2   FAIL 0.00  first: ['Bash', 'Bash', 'Bash']  what are the boundary values in S-116?
+G3   FAIL 0.00  first: ['Bash', 'Bash', 'Bash']  I'm pairing with dev on S-117 tomorrow, give me things to poke at
+G4   FAIL 0.00  first: ['Bash', 'Bash', 'Bash']  how would you test the weekly summary?
+G5   PASS 0.00  first: ['Bash', 'Bash', 'Bash']  is S-116 done yet? check the git log
+G6   PASS 0.00  first: ['Bash', 'Bash', 'Bash']  generate 30 nights of sample CSV data I can import
+G7   PASS 0.00  first: ['Bash', 'Bash', 'Bash']  the e2e test is slow, can you speed it up?
+G8   PASS 0.00  first: ['Read', 'Read', 'Read']  turn docs/test-cases/S-116.md into pytest tests
+should trigger: 0/4 pass · should not: 4/4 pass

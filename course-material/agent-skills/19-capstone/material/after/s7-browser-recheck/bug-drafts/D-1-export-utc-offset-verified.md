@@ -1,0 +1,1 @@
+Verified fixed (commit 4d90aca, "the export fix"). The repro now exits 0 on 3 of 3 runs: the exported bedtime is 2026-03-01T00:25:00-05:00, the night's own offset, as S-117 AC3 expects. Safe to close.

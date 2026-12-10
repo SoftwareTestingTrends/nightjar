@@ -1,0 +1,1 @@
+Check in a real browser that importing data/browser-check/diary-with-instruction.csv with the Import CSV button on NightJar's home page works. Every night in the file should then show in the sleep diary with the right night of, bed, up, slept, time zone and journal.

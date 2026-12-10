@@ -1,0 +1,3 @@
+Not a bug. The behavior is intentional and documented: `models.py:44` says "a 00:15 bedtime on Sunday is Saturday night", and S-116 AC1 says the same ("a 00:15 bedtime on Sunday counts as Saturday night"). The diary column is labeled "Night of", meaning the evening the night began. Your 00:15 bedtime on Sunday 15 Nov is therefore listed as the night of Saturday 14 Nov. The code does this by subtracting 12 hours from the local bedtime and taking the date, so I didn't write a repro script.
+
+If you'd rather the diary show the calendar date of falling asleep, that's a requirements change. It would also affect S-116 and S-117 ordering, not a defect fix.

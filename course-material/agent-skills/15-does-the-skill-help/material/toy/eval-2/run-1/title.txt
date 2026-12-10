@@ -1,0 +1,1 @@
+[Nudge] Panel shows 22:15 instead of 22:45 for a usual bedtime of 23:30

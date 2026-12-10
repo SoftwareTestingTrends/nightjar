@@ -1,0 +1,20 @@
+$ find .claude-plugin .claude plugins -type f | sort
+.claude-plugin/marketplace.json
+.claude/settings.json
+plugins/nightjar-qa/.claude-plugin/plugin.json
+plugins/nightjar-qa/CHANGELOG.md
+plugins/nightjar-qa/README.md
+plugins/nightjar-qa/skills/browser-check/scripts/with_app.py
+plugins/nightjar-qa/skills/browser-check/SKILL.md
+plugins/nightjar-qa/skills/file-bug/assets/bug-template.md
+plugins/nightjar-qa/skills/file-bug/scripts/check_filing.py
+plugins/nightjar-qa/skills/file-bug/scripts/test_check_filing.sh
+plugins/nightjar-qa/skills/file-bug/SKILL.md
+plugins/nightjar-qa/skills/review-skill/scripts/inventory.py
+plugins/nightjar-qa/skills/review-skill/SKILL.md
+plugins/nightjar-qa/skills/test-nightjar/SKILL.md
+plugins/nightjar-qa/skills/triage-bug/SKILL.md
+plugins/nightjar-qa/skills/verify-fix/SKILL.md
+plugins/nightjar-qa/skills/write-test-cases/references/test-data.md
+plugins/nightjar-qa/skills/write-test-cases/scripts/check_cases.py
+plugins/nightjar-qa/skills/write-test-cases/SKILL.md

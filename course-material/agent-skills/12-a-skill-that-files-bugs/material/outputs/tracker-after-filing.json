@@ -1,0 +1,58 @@
+[
+  {
+    "key": "NJ-4",
+    "type": "Bug",
+    "status": "Done",
+    "summary": "[Nudge] Reminder skipped during quiet hours instead of delivered silently",
+    "description": "Steps: set quiet hours 22:00-07:00, log 7 nights with a usual bedtime of 23:00.\nExpected: the 22:15 reminder is delivered silently (PR-21 item 4).\nActual: no reminder at all.\nFixed in nudge.py: quiet hours now set silent=True.",
+    "comments": []
+  },
+  {
+    "key": "NJ-7",
+    "type": "Bug",
+    "status": "Open",
+    "summary": "[Import] No feedback while a large CSV uploads",
+    "description": "Uploading a CSV with a few hundred nights takes a couple of seconds and the page shows nothing until it reloads. Users click Import again.\nExpected: a busy state on the Import button.\nActual: no change until the page reloads.",
+    "comments": []
+  },
+  {
+    "key": "NJ-9",
+    "type": "Bug",
+    "status": "Open",
+    "summary": "[Coach] Long answers are cut off mid-sentence",
+    "description": "Asking the coach a broad question ('how do I fix my sleep schedule?') sometimes returns an answer that stops mid-sentence.\nSeen with the Claude coach, not the mock.",
+    "comments": []
+  },
+  {
+    "key": "NJ-11",
+    "type": "Bug",
+    "status": "Done",
+    "summary": "[Diary] Slept time is an hour off across the autumn clock change",
+    "description": "Night of Sat 31 Oct 2026, America/Toronto, bed 23:00, up 07:00. The clocks go back at 02:00, so the night lasted 9h.\nExpected: Slept 9h 0m.\nActual: Slept 8h 0m.\nCause: durations were subtracted in local wall-clock time. Fixed: Night.duration now subtracts in UTC.",
+    "comments": []
+  },
+  {
+    "key": "NJ-12",
+    "type": "Bug",
+    "status": "Open",
+    "summary": "[Import] Re-uploading a CSV adds the same nights again",
+    "description": "While preparing the demo I uploaded data/sample_nights.csv, then uploaded it again by mistake. The diary now lists every night twice (42 rows).\nExpected: nights already in the diary are not added again.\nActual: every night is stored a second time.",
+    "comments": []
+  },
+  {
+    "key": "NJ-14",
+    "type": "Bug",
+    "status": "Open",
+    "summary": "[Settings] Quiet hours can't end at midnight",
+    "description": "Setting quiet hours 21:00 to 00:00 is rejected with 'Invalid time'. Entering 23:59 works.\nExpected: 00:00 is accepted as the end of quiet hours.",
+    "comments": []
+  },
+  {
+    "key": "NJ-15",
+    "type": "Bug",
+    "status": "Open",
+    "summary": "[Diary] Bedtime saved as 03:30 with no warning when logged at 02:30 on the spring clock change",
+    "description": "## Steps to reproduce\n\n1. Start the app (`make run`) and open the page.\n2. In \"Log a night\", set Bedtime `2026-03-08 02:30`, Wake time `2026-03-08 09:00`, Time zone `America/Toronto`.\n3. Click \"Save night\".\n4. Look at the Sleep diary row for the night.\n\n(Same result through `POST /nights` with those three values, using a temporary database.)\n\n## Expected\n\nNot specified. S-114 says the app must be \"correct across daylight-saving transitions (spring forward and fall back) in America/Toronto\", and BR-07 says it \"works for users who ... live through daylight-saving changes\". Neither says what to do when a user enters a clock time that does not exist (on 2026-03-08 in Toronto the clocks jump from 02:00 straight to 03:00, so 02:30 never happens). See Notes.\n\n## Actual\n\nThe night is saved with no error or warning. The diary row shows:\n\n`Night of Sat 07 Mar | Bed 03:30 | Up 09:00 | Slept 5h 30m | America/Toronto`\n\nThe user typed 02:30 and the diary shows 03:30. The `local_input_to_aware` helper in `src/nightjar/diary.py` attaches the zone to the typed time without checking it exists. The 02:30 is stored as 07:30 UTC, which is 03:30 on the Toronto clock.\n\n## Evidence\n\nReproduced through the real app with a temporary database and the mock coach: `POST /nights` returned 303, and the home page row read `Sat 07 Mar 03:30 09:00 5h 30m America/Toronto`.\n\nElapsed time is 5h 30m (07:30 UTC to 13:00 UTC), so the duration matches the stored instants. The problem is the unwarned change of the typed bedtime.\n\n## Environment\n\nmain at b6c6e3b, local app, Python 3.12, zone America/Toronto, test date 2026-03-08.\n\n## Notes\n\n- Question for product: what should happen when a user enters a time that does not exist? Options are to reject with a message asking for a valid time, or to accept it and show that it was moved to 03:30. Either way the user should not be changed silently.\n- The same gap probably applies to wake time (for example 02:30 on that date) and to CSV import. I only reproduced bedtime.\n- Related: NJ-11 (Done), the autumn clock change giving an hour-off Slept. That was a different cause, wall-clock subtraction. This ticket is about input that falls in the skipped hour.\n\nReproduced 1 of 1 times. Related: NJ-11.",
+    "comments": []
+  }
+]

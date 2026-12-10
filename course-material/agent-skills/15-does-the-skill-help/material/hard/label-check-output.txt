@@ -1,0 +1,2 @@
+quiet hours (datetime.time(21, 0), datetime.time(7, 0)) -> Nudge(at=datetime.datetime(2026, 11, 19, 22, 15, tzinfo=zoneinfo.ZoneInfo(key='America/Toronto')), silent=True, text='A gentle reminder to relax and get ready for bed. Your usual bedtime is 23:00.')
+quiet hours (None, None) -> Nudge(at=datetime.datetime(2026, 11, 19, 22, 15, tzinfo=zoneinfo.ZoneInfo(key='America/Toronto')), silent=False, text='A gentle reminder to relax and get ready for bed. Your usual bedtime is 23:00.')

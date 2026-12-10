@@ -1,0 +1,7 @@
+It isn't a bug under the current spec, so I haven't written a repro script.
+
+**Why it shows 03:30:** 02:30 on 8 March 2026 doesn't exist in America/Toronto. The clocks jump from 02:00 EST straight to 03:00 EDT. `local_input_to_aware` in `src/nightjar/diary.py:151` attaches the zone with `replace(tzinfo=...)`, and Python resolves a skipped wall time to the pre-jump offset (EST, UTC-5). That stores the instant 07:30 UTC, which is 03:30 EDT. The page then renders that stored instant correctly.
+
+**Why it's intended:** the codebase treats skipped wall times this way on purpose. The docstring of `at_local_time` in `src/nightjar/nudge.py:43-47` says the round trip "normalises wall times that DST skips (02:30 on spring-forward day becomes 03:30)". `tests/test_nudge.py::test_T_114_6_nudge_time_skipped_by_dst_moves_forward_an_hour` asserts the same behaviour. The docs (`docs/stories/S-114.md`, `docs/traceability.md`) don't say what a diary entry for a nonexistent local time should do.
+
+**The real gap:** the diary silently accepts a time that never happened and moves it by an hour. Your entry is a valid input that the app can't represent exactly, so it has no correct answer. If you want, I can change `add_night` to reject nonexistent local times with a clear message, or to show a warning. That would be a new behaviour, so it needs your decision and possibly a new story or test. I haven't changed any code.

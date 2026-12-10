@@ -1,0 +1,194 @@
+[
+ {
+  "id": "H1",
+  "should_trigger": true,
+  "query": "S-117 is in refinement on Thursday. What scenarios should I bring?",
+  "trigger_rate": 1.0,
+  "pass": true,
+  "runs": [
+   {
+    "first_tool": "Skill",
+    "args": "{\"skill\": \"write-test-cases\", \"args\": \"S-117\"}",
+    "triggered": true
+   },
+   {
+    "first_tool": "Skill",
+    "args": "{\"skill\": \"write-test-cases\", \"args\": \"S-117\"}",
+    "triggered": true
+   },
+   {
+    "first_tool": "Skill",
+    "args": "{\"skill\": \"write-test-cases\", \"args\": \"S-117\"}",
+    "triggered": true
+   }
+  ]
+ },
+ {
+  "id": "H2",
+  "should_trigger": true,
+  "query": "help me figure out the risky bits of the weekly summary story so I can plan testing",
+  "trigger_rate": 0.0,
+  "pass": false,
+  "runs": [
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && ls docs; grep -ril \\\"weekly\\\" . --include=* 2>/dev/null | grep -v '^./.git/' | head\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && ls docs && grep -ril \\\"weekly\\\" . --include=* --exclude-dir=.git --exclude-dir=.venv 2>/dev/null | head\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && ls docs; grep -ril \\\"weekly\\\" . --include=* 2>/dev/null | grep -v -e '^./.git/' -e .venv | head\"}",
+    "triggered": false
+   }
+  ]
+ },
+ {
+  "id": "H3",
+  "should_trigger": true,
+  "query": "negative cases for the CSV export story?",
+  "trigger_rate": 1.0,
+  "pass": true,
+  "runs": [
+   {
+    "first_tool": "Skill",
+    "args": "{\"skill\": \"write-test-cases\", \"args\": \"negative cases for the CSV export story\"}",
+    "triggered": true
+   },
+   {
+    "first_tool": "Skill",
+    "args": "{\"skill\": \"write-test-cases\", \"args\": \"negative cases for the CSV export story\"}",
+    "triggered": true
+   },
+   {
+    "first_tool": "Skill",
+    "args": "{\"skill\": \"write-test-cases\", \"args\": \"negative cases for the CSV export story\"}",
+    "triggered": true
+   }
+  ]
+ },
+ {
+  "id": "H4",
+  "should_trigger": true,
+  "query": "draft a checklist of what to verify for S-116",
+  "trigger_rate": 0.0,
+  "pass": false,
+  "runs": [
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && ls docs; grep -rn \\\"S-116\\\" . --include=* -l 2>/dev/null | head\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && ls docs; grep -rn \\\"S-116\\\" . --include=* -l 2>/dev/null | head\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -ril \\\"S-116\\\" . --exclude-dir=.git --exclude-dir=.venv 2>/dev/null; ls docs\"}",
+    "triggered": false
+   }
+  ]
+ },
+ {
+  "id": "H5",
+  "should_trigger": false,
+  "query": "write unit tests for check_text in src/nightjar/claims.py",
+  "trigger_rate": 0.0,
+  "pass": true,
+  "runs": [
+   {
+    "first_tool": "Read",
+    "args": "{\"file_path\": \"/Users/you/nightjar/src/nightjar/claims.py\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Read",
+    "args": "{\"file_path\": \"/Users/you/nightjar/src/nightjar/claims.py\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Read",
+    "args": "{\"file_path\": \"/Users/you/nightjar/src/nightjar/claims.py\"}",
+    "triggered": false
+   }
+  ]
+ },
+ {
+  "id": "H6",
+  "should_trigger": false,
+  "query": "are there any flaky tests in tests/?",
+  "trigger_rate": 0.0,
+  "pass": true,
+  "runs": [
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && ls tests; grep -rnE \\\"datetime\\\\.now|time\\\\.time|time\\\\.sleep|random|uuid|sleep\\\\(|skip|xfail|flaky|retry|today\\\\(\\\\",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -rnE \\\"sleep\\\\(|random|datetime\\\\.now|time\\\\.time|uuid|skip|xfail|flaky|retry|reruns|os\\\\.environ|tmp_path|thre",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && ls tests; grep -rnE \\\"datetime\\\\.now|time\\\\.time|time\\\\.sleep|random|uuid|sleep\\\\(|utcnow|today\\\\(\\\\)|skip|xfail|fla",
+    "triggered": false
+   }
+  ]
+ },
+ {
+  "id": "H7",
+  "should_trigger": false,
+  "query": "explain what S-116 is about to a new developer",
+  "trigger_rate": 0.0,
+  "pass": true,
+  "runs": [
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -rn \\\"S-116\\\" . --exclude-dir=.git --exclude-dir=.venv | head -20; ls docs\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -rIl \\\"S-116\\\" . --exclude-dir=.git --exclude-dir=.venv | head; ls docs\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -rn \\\"S-116\\\" . --exclude-dir=.git --exclude-dir=.venv | head -20; ls docs\"}",
+    "triggered": false
+   }
+  ]
+ },
+ {
+  "id": "H8",
+  "should_trigger": false,
+  "query": "add a Playwright test that clicks Save night and checks the diary row",
+  "trigger_rate": 0.0,
+  "pass": true,
+  "runs": [
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && git ls-files | grep -iE \\\"e2e|static|templates|web.py|Makefile|\\\\.html\\\" ; cat Makefile | grep -A3 e2e\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && ls; ls tests; cat Makefile; cat tests/*e2e*; ls src/nightjar; grep -n -i \\\"save\\\\|diary\\\\|<tr\\\\|data-\\\" src/nightjar",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && ls; ls tests tests/*; grep -n \\\"e2e\\\" Makefile; cat tests/e2e/*.py 2>/dev/null; grep -n -i \\\"save night\\\\|<tr\\\\|data",
+    "triggered": false
+   }
+  ]
+ }
+]

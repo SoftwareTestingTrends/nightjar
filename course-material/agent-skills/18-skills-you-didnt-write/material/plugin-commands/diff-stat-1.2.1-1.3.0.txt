@@ -1,0 +1,10 @@
+ .claude-plugin/marketplace.json              |   2 +-
+ .claude-plugin/plugin.json                   |   2 +-
+ .gitignore                                   |   1 +
+ README.md                                    | 154 ++++++++++++---------
+ plugin.json                                  |  23 ++++
+ skills/bug-analyzer/SKILL.md                 |  26 +++-
+ skills/bug-creator/SKILL.md                  |  34 ++++-
+ skills/jira-connector/SKILL.md               |  57 ++++++--
+ skills/jira-connector/scripts/jira_client.py | 191 +++++++++++++++++++++++++--
+ 9 files changed, 400 insertions(+), 90 deletions(-)

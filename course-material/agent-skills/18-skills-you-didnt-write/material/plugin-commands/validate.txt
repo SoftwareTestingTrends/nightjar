@@ -1,0 +1,57 @@
+Validating marketplace manifest: /Users/you/snagly/.claude-plugin/marketplace.json
+
+⚠ Found 1 warning:
+
+  ❯ plugins[0].version: Entry declares version "1.2.3" but .claude-plugin/plugin.json says "1.3.0". At install time, plugin.json wins (calculatePluginVersion precedence) — the entry version is silently ignored. Update this entry to "1.3.0" to match.
+
+Provides:
+
+  ❯ skills: snagly:accessibility-audit
+  ❯ skills: snagly:auth-session-audit
+  ❯ skills: snagly:browser-safety
+  ❯ skills: snagly:bug-analyzer
+  ❯ skills: snagly:bug-creator
+  ❯ skills: snagly:bug-triage
+  ❯ skills: snagly:cross-browser-matrix
+  ❯ skills: snagly:crud-tester
+  ❯ skills: snagly:e2e-codegen
+  ❯ skills: snagly:email-verification
+  ❯ skills: snagly:figma-compare
+  ❯ skills: snagly:fix-verifier
+  ❯ skills: snagly:flow-runner
+  ❯ skills: snagly:form-fuzzing
+  ❯ skills: snagly:i18n-audit
+  ❯ skills: snagly:jira-connector
+  ❯ skills: snagly:link-audit
+  ❯ skills: snagly:network-assertion
+  ❯ skills: snagly:performance-audit
+  ❯ skills: snagly:qa-onboarding
+  ❯ skills: snagly:report-generator
+  ❯ skills: snagly:scenario-mapper
+  ❯ skills: snagly:security-hygiene
+  ❯ skills: snagly:seo-audit
+  ❯ skills: snagly:start-testing
+  ❯ skills: snagly:test-case-writer
+  ❯ skills: snagly:test-plan
+  ❯ skills: snagly:user-guide
+  ❯ skills: snagly:visual-regression
+  ❯ skills: snagly:visual-snapshot
+
+Hosts not read for: skills (30)
+
+Plugin directory checks for /Users/you/snagly. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+⚠ Found 1 plugin directory warning:
+
+  ❯ .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.
+    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.
+
+About these checks:
+
+  ❯ This folder also holds a marketplace manifest. The plugin directory treats such a folder as a plugin, so these checks cover only the plugin in this folder. To check another plugin that the marketplace lists, run validate on that plugin's folder.
+
+These plugin directory checks do not change the result below.
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+✔ Validation passed with warnings

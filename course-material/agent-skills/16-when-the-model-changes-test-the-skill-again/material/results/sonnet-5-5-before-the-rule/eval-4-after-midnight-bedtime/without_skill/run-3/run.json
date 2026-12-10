@@ -1,0 +1,10 @@
+{
+  "requested_model": "claude-sonnet-5-5",
+  "models_used": [
+    "claude-sonnet-5-5"
+  ],
+  "claude_version": "2.1.337",
+  "app_commit": "a816035",
+  "skill_tree": "a1cc85b",
+  "finished": "2026-12-07T13:04:48Z"
+}

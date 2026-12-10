@@ -1,0 +1,95 @@
+diff --git a/plugins/nightjar-qa/skills/file-bug/SKILL.md b/plugins/nightjar-qa/skills/file-bug/SKILL.md
+index dbf3150..8ea176a 100644
+--- a/plugins/nightjar-qa/skills/file-bug/SKILL.md
++++ b/plugins/nightjar-qa/skills/file-bug/SKILL.md
+@@ -1,13 +1,13 @@
+ ---
+ name: file-bug
+-description: Files a NightJar bug in the team's tracker. Searches for duplicates first, drafts the ticket from a template, and files it only after a person approves the draft. Use when someone runs /file-bug with a finding (a failed check, a browser-check report, or a defect they describe). Not for investigating why something fails, and not for writing test cases.
++description: Files a NightJar bug in the team's tracker. Searches for duplicates first, drafts the ticket from a template, and files it only after a person approves the draft. Use when someone runs /nightjar-qa:file-bug with a finding (a failed check, a browser-check report, or a defect they describe). Not for investigating why something fails, and not for writing test cases.
+ disable-model-invocation: true
+ hooks:
+   PreToolUse:
+     - matcher: "Bash"
+       hooks:
+         - type: command
+-          command: '"${CLAUDE_PROJECT_DIR}"/.claude/skills/file-bug/scripts/check_filing.py'
++          command: '"${CLAUDE_PLUGIN_ROOT}"/skills/file-bug/scripts/check_filing.py'
+ ---
+ 
+ # File a bug
+diff --git a/plugins/nightjar-qa/skills/file-bug/scripts/test_check_filing.sh b/plugins/nightjar-qa/skills/file-bug/scripts/test_check_filing.sh
+index 3ee2575..05a447a 100755
+--- a/plugins/nightjar-qa/skills/file-bug/scripts/test_check_filing.sh
++++ b/plugins/nightjar-qa/skills/file-bug/scripts/test_check_filing.sh
+@@ -1,8 +1,8 @@
+ #!/bin/zsh
+ # Self-test for the file-bug hook. From the repository root:
+-#   zsh .claude/skills/file-bug/scripts/test_check_filing.sh
++#   zsh plugins/nightjar-qa/skills/file-bug/scripts/test_check_filing.sh
+ # Prints each case and the hook's exit code (2 = blocked, 0 = allowed).
+-HOOK=${1:-.claude/skills/file-bug/scripts/check_filing.py}; HOOK=${HOOK:A}
++HOOK=${1:-plugins/nightjar-qa/skills/file-bug/scripts/check_filing.py}; HOOK=${HOOK:A}
+ T=$(mktemp -d); cd $T; mkdir -p bug-drafts .tracker
+ cat > bug-drafts/good.md <<'D'
+ # [Diary] Bedtime in the skipped spring hour is saved an hour later
+diff --git a/plugins/nightjar-qa/skills/test-nightjar/SKILL.md b/plugins/nightjar-qa/skills/test-nightjar/SKILL.md
+index 3f2e94b..c64c65d 100644
+--- a/plugins/nightjar-qa/skills/test-nightjar/SKILL.md
++++ b/plugins/nightjar-qa/skills/test-nightjar/SKILL.md
+@@ -14,7 +14,7 @@ why in one sentence, and starts it.
+ | Whether something reported broken really is, and why | triage-bug |
+ | Whether a known defect is fixed now | verify-fix |
+ | What to test for a story | write-test-cases |
+-| How to get a bug into the tracker | tell them to run `/file-bug` (you can't start it) |
++| How to get a bug into the tracker | tell them to run `/nightjar-qa:file-bug` (you can't start it) |
+ 
+ Ask a question only when the answer would change which skill runs. If the request
+ already says enough, start.
+diff --git a/plugins/nightjar-qa/skills/triage-bug/SKILL.md b/plugins/nightjar-qa/skills/triage-bug/SKILL.md
+index 3cd8750..fa7e279 100644
+--- a/plugins/nightjar-qa/skills/triage-bug/SKILL.md
++++ b/plugins/nightjar-qa/skills/triage-bug/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: triage-bug
+-description: Confirms whether something reported broken in NightJar really is, and writes a bug bundle with a minimal repro script and a row in the defect ledger. Use when someone reports or suspects a NightJar bug ("X seems broken", "is this a bug?", "reproduce this"), or when a browser-check step fails. Not for filing tickets (that's /file-bug) and not for checking whether a known bug is fixed (that's verify-fix).
++description: Confirms whether something reported broken in NightJar really is, and writes a bug bundle with a minimal repro script and a row in the defect ledger. Use when someone reports or suspects a NightJar bug ("X seems broken", "is this a bug?", "reproduce this"), or when a browser-check step fails. Not for filing tickets (that's /nightjar-qa:file-bug) and not for checking whether a known bug is fixed (that's verify-fix).
+ ---
+ 
+ # Triage a bug
+@@ -24,4 +24,4 @@ and follow it exactly.
+    Check the ledger first: if a row already describes this defect, update that row
+    instead of adding a new one.
+ 5. Hand off. Filing changes something the team sees, so you can't start it: tell the
+-   person the exact command to run, `/file-bug bugs/D-<n>-<short-name>`.
++   person the exact command to run, `/nightjar-qa:file-bug bugs/D-<n>-<short-name>`.
+diff --git a/skill-tests/triage-bug/run.sh b/skill-tests/triage-bug/run.sh
+index b9b8b1e..1cb2841 100644
+--- a/skill-tests/triage-bug/run.sh
++++ b/skill-tests/triage-bug/run.sh
+@@ -12,18 +12,20 @@ NAME=$(python3 -c "import json;print([x for x in json.load(open('$K/evals.json')
+ R=$OUT/eval-$E-$NAME/$CFG/run-$N; C=$(mktemp -d)/nightjar
+ mkdir -p $R $C && git -C $ROOT archive HEAD | tar -x -C $C
+ rm -rf $C/skill-tests $C/course-material
+-[[ $CFG == without_skill ]] && rm -rf $C/.claude/skills/triage-bug $C/.claude/skills/test-nightjar
++# The skills ship as the nightjar-qa plugin; both configurations load it from the copy,
++# and without_skill removes triage-bug and the router from that copy first.
++[[ $CFG == without_skill ]] && rm -rf $C/plugins/nightjar-qa/skills/triage-bug $C/plugins/nightjar-qa/skills/test-nightjar
+ cd $C && git init -q && git add -A && git -c user.email=eval@example.invalid -c user.name=eval commit -qm base && uv sync -q
+ PROMPT=$(python3 -c "
+ import json;d=json.load(open('$K/evals.json'));e=[x for x in d['evals'] if x['id']==$E][0]
+ p=e['prompt']+' '+d['deliverable']
+-print(('/triage-bug '+p) if '$CFG'=='with_skill' else p)")
++print(('/nightjar-qa:triage-bug '+p) if '$CFG'=='with_skill' else p)")
+ echo "$PROMPT" > $R/prompt.txt
+-claude -p "$PROMPT" --model $MODEL --setting-sources project --strict-mcp-config \
++claude -p "$PROMPT" --model $MODEL --setting-sources project --strict-mcp-config --plugin-dir $C/plugins/nightjar-qa \
+   --allowedTools "Read,Write,Edit,Glob,Grep,Skill,Bash(python3:*),Bash(uv run:*),Bash(ls:*),Bash(mkdir:*),Bash(make:*),Bash(git status)" \
+   --output-format stream-json --verbose < /dev/null > $R/transcript.jsonl 2>$R/stderr.txt
+ python3 $K/grade.py $K/evals.json $E $C $R
+ python3 $K/run_info.py $R "$MODEL" "$(claude --version)" "$(git -C $ROOT rev-parse --short HEAD)" \
+-  "$(git -C $ROOT rev-parse --short HEAD:.claude/skills/triage-bug)"
++  "$(git -C $ROOT rev-parse --short HEAD:plugins/nightjar-qa/skills/triage-bug)"
+ mkdir -p $R/outputs && [[ -d $C/bugs ]] && cp -r $C/bugs $R/outputs/
+ rm -rf ${C:h}

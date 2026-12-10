@@ -1,0 +1,12 @@
+date,claude_version,model,skill_tree,config,pass_rate,perfect_runs,mean_seconds,mean_turns,per_eval,note
+2026-12-07,2.1.337,claude-sonnet-5-5,a1cc85b,with_skill,0.90,13/15,24.4,10.9,1:3/3 2:1/3 3:3/3 4:3/3 5:3/3,"Sonnet 5.5, before the Not specified rule"
+2026-12-07,2.1.337,claude-sonnet-5-5,a1cc85b,without_skill,0.85,12/15,19.5,7.2,1:3/3 2:0/3 3:3/3 4:3/3 5:3/3,"Sonnet 5.5, before the Not specified rule"
+2026-12-07,2.1.337,claude-sonnet-5-5,c21513d,with_skill,0.95,14/15,27.5,11.9,1:3/3 2:2/3 3:3/3 4:3/3 5:3/3,"Sonnet 5.5, Not specified rule added"
+2026-12-07,2.1.337,claude-sonnet-5-5,c21513d,without_skill,0.85,12/15,21.5,7.5,1:3/3 2:0/3 3:3/3 4:3/3 5:3/3,"Sonnet 5.5, Not specified rule added"
+2026-12-07,2.1.337,claude-haiku-5-5,c21513d,with_skill,0.95,14/15,32.7,13.2,1:3/3 2:2/3 3:3/3 4:3/3 5:3/3,model change: Haiku 5.5
+2026-12-07,2.1.337,claude-haiku-5-5,c21513d,without_skill,0.85,12/15,21.7,9.7,1:3/3 2:0/3 3:3/3 4:3/3 5:3/3,model change: Haiku 5.5
+2026-12-07,2.1.337,claude-opus-5-5,c21513d,with_skill,1.00,15/15,47.1,12.7,1:3/3 2:3/3 3:3/3 4:3/3 5:3/3,model change: Opus 5.5
+2026-12-07,2.1.337,claude-opus-5-5,c21513d,without_skill,0.85,12/15,32.0,9.5,1:3/3 2:0/3 3:3/3 4:3/3 5:3/3,model change: Opus 5.5
+2026-12-07,2.1.337,claude-sonnet-5-5,c21513d,with_skill,0.27,0/3,42.0,17.7,1:0/3,app change: duplicate-import fix applied; report 1's label is now out of date
+2026-12-07,2.1.337,claude-sonnet-5-5,c21513d,without_skill,0.20,0/3,19.4,6.0,1:0/3,app change: duplicate-import fix applied; report 1's label is now out of date
+2026-12-07,2.1.337,claude-haiku-5-5,c21513d,with_skill,0.75,4/6,43.0,14.8,2:4/6,"spring-forward only, 6 more runs with the skill"

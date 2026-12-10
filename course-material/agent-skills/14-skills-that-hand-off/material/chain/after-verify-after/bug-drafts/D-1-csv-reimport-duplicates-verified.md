@@ -1,0 +1,1 @@
+Verified on 2026-12-07: re-importing the same 2-night CSV now leaves 2 nights in the diary (expected 2). The repro `bugs/D-1-csv-reimport-duplicates/repro.py` exited 0 on 3 of 3 runs. Ready to close NJ-12.

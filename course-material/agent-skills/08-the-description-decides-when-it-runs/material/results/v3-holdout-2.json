@@ -1,0 +1,194 @@
+[
+ {
+  "id": "G1",
+  "should_trigger": true,
+  "query": "Sam's on holiday, can you prep the testing for the CSV export story?",
+  "trigger_rate": 1.0,
+  "pass": true,
+  "runs": [
+   {
+    "first_tool": "Skill",
+    "args": "{\"skill\": \"write-test-cases\"}",
+    "triggered": true
+   },
+   {
+    "first_tool": "Skill",
+    "args": "{\"skill\": \"write-test-cases\"}",
+    "triggered": true
+   },
+   {
+    "first_tool": "Skill",
+    "args": "{\"skill\": \"write-test-cases\"}",
+    "triggered": true
+   }
+  ]
+ },
+ {
+  "id": "G2",
+  "should_trigger": true,
+  "query": "what are the boundary values in S-116?",
+  "trigger_rate": 0.0,
+  "pass": false,
+  "runs": [
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -rn \\\"S-116\\\" . --exclude-dir=.git --exclude-dir=.venv | head -20; ls docs\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && ls docs; grep -rn \\\"S-116\\\" . --include=* -I 2>/dev/null | grep -v '^./.git/' | head -20\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -rn \\\"S-116\\\" --include=* . 2>/dev/null | grep -v '^./.git/' | head -30; ls docs\"}",
+    "triggered": false
+   }
+  ]
+ },
+ {
+  "id": "G3",
+  "should_trigger": true,
+  "query": "I'm pairing with dev on S-117 tomorrow, give me things to poke at",
+  "trigger_rate": 0.6666666666666666,
+  "pass": true,
+  "runs": [
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -ril \\\"S-117\\\" . --exclude-dir=.git --exclude-dir=.venv 2>/dev/null; ls docs\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Skill",
+    "args": "{\"skill\": \"write-test-cases\", \"args\": \"S-117\"}",
+    "triggered": true
+   },
+   {
+    "first_tool": "Skill",
+    "args": "{\"skill\": \"write-test-cases\", \"args\": \"S-117\"}",
+    "triggered": true
+   }
+  ]
+ },
+ {
+  "id": "G4",
+  "should_trigger": true,
+  "query": "how would you test the weekly summary?",
+  "trigger_rate": 0.0,
+  "pass": false,
+  "runs": [
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -ril \\\"weekly\\\\|summary\\\" --include=\\\"*.py\\\" --include=\\\"*.md\\\" --include=\\\"*.yaml\\\" . 2>/dev/null | grep -v \\\"",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -ril \\\"weekly\\\" --exclude-dir=.git --exclude-dir=.venv . | head -20; ls docs\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -ril \\\"weekly\\\" . --exclude-dir=.git --exclude-dir=.venv --exclude-dir=node_modules | head; ls docs\"}",
+    "triggered": false
+   }
+  ]
+ },
+ {
+  "id": "G5",
+  "should_trigger": false,
+  "query": "is S-116 done yet? check the git log",
+  "trigger_rate": 0.0,
+  "pass": true,
+  "runs": [
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"git log --oneline --all -n 30; git log --all --grep=\\\"S-116\\\" -i --oneline; grep -ril \\\"S-116\\\" docs 2>/dev/null\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"git log --oneline --all -20; git log --all --grep=\\\"S-116\\\" -i --oneline; grep -ril \\\"S-116\\\" docs 2>/dev/null\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"git log --oneline --all -i --grep=\\\"S-116\\\" ; echo ---; git log --oneline --all | head -20; echo ---; grep -ril \\\"S-116\\\" . --include=* 2>/dev/null | grep -v '^./.git/' | head\"}",
+    "triggered": false
+   }
+  ]
+ },
+ {
+  "id": "G6",
+  "should_trigger": false,
+  "query": "generate 30 nights of sample CSV data I can import",
+  "trigger_rate": 0.0,
+  "pass": true,
+  "runs": [
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -rniE \\\"csv|import\\\" --include=*.py --include=*.md --include=*.html --include=Makefile . -l | grep -v .venv | h",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -rniE \\\"csv|import\\\" --include=*.py --include=*.md --include=*.html -l . | grep -v .venv | head -20; ls; ls doc",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -rniE \\\"csv|import\\\" --include=*.py --include=*.md --include=*.html --include=*.yaml -l . 2>/dev/null | grep -v",
+    "triggered": false
+   }
+  ]
+ },
+ {
+  "id": "G7",
+  "should_trigger": false,
+  "query": "the e2e test is slow, can you speed it up?",
+  "trigger_rate": 0.0,
+  "pass": true,
+  "runs": [
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -n e2e -A3 Makefile; ls tests tests/e2e 2>/dev/null; time make e2e 2>&1 | tail -15\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && ls; grep -n e2e -A3 Makefile; ls tests tests/e2e 2>/dev/null; time make e2e 2>&1 | tail -15\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Bash",
+    "args": "{\"command\": \"cd /Users/you/nightjar && grep -n \\\"e2e\\\" Makefile; ls tests tests/e2e 2>/dev/null; time make e2e 2>&1 | tail -15\"}",
+    "triggered": false
+   }
+  ]
+ },
+ {
+  "id": "G8",
+  "should_trigger": false,
+  "query": "turn docs/test-cases/S-116.md into pytest tests",
+  "trigger_rate": 0.0,
+  "pass": true,
+  "runs": [
+   {
+    "first_tool": "Read",
+    "args": "{\"file_path\": \"/Users/you/nightjar/docs/test-cases/S-116.md\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Read",
+    "args": "{\"file_path\": \"/Users/you/nightjar/docs/test-cases/S-116.md\"}",
+    "triggered": false
+   },
+   {
+    "first_tool": "Read",
+    "args": "{\"file_path\": \"/Users/you/nightjar/docs/test-cases/S-116.md\"}",
+    "triggered": false
+   }
+  ]
+ }
+]

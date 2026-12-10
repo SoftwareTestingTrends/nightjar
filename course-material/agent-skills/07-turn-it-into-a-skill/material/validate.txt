@@ -1,0 +1,3 @@
+Validating components in: /Users/you/nightjar/.claude/skills
+
+✔ Validation passed

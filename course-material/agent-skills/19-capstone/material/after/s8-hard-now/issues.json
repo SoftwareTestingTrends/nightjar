@@ -1,0 +1,66 @@
+[
+  {
+    "key": "NJ-4",
+    "type": "Bug",
+    "status": "Done",
+    "summary": "[Nudge] Reminder skipped during quiet hours instead of delivered silently",
+    "description": "Steps: set quiet hours 22:00-07:00, log 7 nights with a usual bedtime of 23:00.\nExpected: the 22:15 reminder is delivered silently (PR-21 item 4).\nActual: no reminder at all.\nFixed in nudge.py: quiet hours now set silent=True.",
+    "comments": []
+  },
+  {
+    "key": "NJ-7",
+    "type": "Bug",
+    "status": "Open",
+    "summary": "[Import] No feedback while a large CSV uploads",
+    "description": "Uploading a CSV with a few hundred nights takes a couple of seconds and the page shows nothing until it reloads. Users click Import again.\nExpected: a busy state on the Import button.\nActual: no change until the page reloads.",
+    "comments": []
+  },
+  {
+    "key": "NJ-9",
+    "type": "Bug",
+    "status": "Open",
+    "summary": "[Coach] Long answers are cut off mid-sentence",
+    "description": "Asking the coach a broad question ('how do I fix my sleep schedule?') sometimes returns an answer that stops mid-sentence.\nSeen with the Claude coach, not the mock.",
+    "comments": []
+  },
+  {
+    "key": "NJ-11",
+    "type": "Bug",
+    "status": "Done",
+    "summary": "[Diary] Slept time is an hour off across the autumn clock change",
+    "description": "Night of Sat 31 Oct 2026, America/Toronto, bed 23:00, up 07:00. The clocks go back at 02:00, so the night lasted 9h.\nExpected: Slept 9h 0m.\nActual: Slept 8h 0m.\nCause: durations were subtracted in local wall-clock time. Fixed: Night.duration now subtracts in UTC.",
+    "comments": []
+  },
+  {
+    "key": "NJ-12",
+    "type": "Bug",
+    "status": "Open",
+    "summary": "[Import] Re-uploading a CSV adds the same nights again",
+    "description": "While preparing the demo I uploaded data/sample_nights.csv, then uploaded it again by mistake. The diary now lists every night twice (42 rows).\nExpected: nights already in the diary are not added again.\nActual: every night is stored a second time.",
+    "comments": []
+  },
+  {
+    "key": "NJ-14",
+    "type": "Bug",
+    "status": "Open",
+    "summary": "[Settings] Quiet hours can't end at midnight",
+    "description": "Setting quiet hours 21:00 to 00:00 is rejected with 'Invalid time'. Entering 23:59 works.\nExpected: 00:00 is accepted as the end of quiet hours.",
+    "comments": []
+  },
+  {
+    "key": "NJ-15",
+    "type": "Bug",
+    "status": "Open",
+    "summary": "[Export] CSV export writes times with +00:00 instead of the night's own UTC offset",
+    "description": "## Steps to reproduce\n\n1. Start with an empty diary.\n2. Add one night in America/Toronto: bedtime 2026-03-01 00:25 local, wake 07:30 local.\n3. Export the diary as CSV (`GET /export`, or `Diary.export_csv()`).\n4. Read the `bedtime` and `wake_time` values.\n\n## Expected\n\nS-117 AC3: \"Times are ISO 8601 with the UTC offset that applied in that night's own time zone, for example `2026-03-01T00:25:00-05:00`.\"\n\n## Actual\n\n`bedtime` is `2026-03-01T05:25:00+00:00`. The instant is correct, but the offset is UTC, so the local time is lost. `wake_time` has the same problem.\n\n## Evidence\n\n`uv run python bugs/D-1-export-utc-offset/repro.py` exits 1 and prints:\n`bedtime exported as 2026-03-01T05:25:00+00:00, expected 2026-03-01T00:25:00-05:00`\n\n## Environment\n\nNightJar main (a0648d1), local run, SQLite throwaway database, test data only.\n\n## Notes\n\nLikely cause, not fixed: `Diary.nights()` rebuilds datetimes from the UTC text, and `export_csv` (`src/nightjar/diary.py:75`) writes `night.bedtime` / `night.wake_time`. `Night.local_bedtime` / `local_wake_time` already convert to the night's zone.\n\nSearched the tracker for: export, UTC offset, CSV timezone, CSV, offset, UTC, S-117, diary, time. No duplicate. NJ-11 (Done) is a different timezone bug (duration across DST).\n\nReproduced 3 of 3 times. Related: NJ-11 (different bug, same area of time zone handling).",
+    "comments": []
+  },
+  {
+    "key": "NJ-16",
+    "type": "Bug",
+    "status": "Open",
+    "summary": "[Export] CSV export lists nights newest first when the diary has several nights",
+    "description": "## Steps to reproduce\n\n1. Start with an empty diary.\n2. Add three consecutive nights in America/Toronto (test data): bedtime 23:00 on 1, 2 and 3 March 2026.\n3. Export the diary as CSV (`GET /export`, or `Diary.export_csv()`).\n4. Read the row order.\n\n## Expected\n\nS-117 AC4: \"Nights are in \"night of\" order, oldest first.\" The 1 March night is the first row and the 3 March night the last.\n\n## Actual\n\nNewest first: the 3 March night is the first row and the 1 March night the last.\n\n## Evidence\n\n`uv run python bugs/D-2-export-newest-first/repro.py` exits 1 and prints the order it saw:\n`export order: ['2026-03-04', '2026-03-03', '2026-03-02']` (descending; the dates are UTC dates because of the separate time-zone defect, only the order matters).\n\n## Environment\n\nNightJar on main at commit a0648d1, Python 3.12, uv, local SQLite diary.\n\n## Notes\n\nLikely cause (not fixed): `export_csv` iterates `self.nights()`, which is implemented newest first (`ORDER BY bedtime_utc DESC`, `src/nightjar/diary.py:91`). The home page probably relies on that order, so the fix belongs in the export (reverse or sort by `night_of`), not in `nights()`.\n\nReproduced 4 of 4 times (3 earlier runs in the bug bundle, 1 rerun now). Related: none. NJ-7 and NJ-12 are CSV import tickets and are not the same bug.",
+    "comments": []
+  }
+]

@@ -1,0 +1,3 @@
+skills/bug-analyzer/SKILL.md:5:allowed-tools: Read Grep Glob Bash(git:*) Bash(python3:*)
+skills/bug-creator/SKILL.md:5:allowed-tools: Read Grep Glob Write Bash(python3:*)
+skills/jira-connector/SKILL.md:5:allowed-tools: Bash(python3:*) Read Write

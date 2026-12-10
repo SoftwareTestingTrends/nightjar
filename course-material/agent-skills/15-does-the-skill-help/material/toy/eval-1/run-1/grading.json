@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "Starts with [Export]",
+      "passed": true,
+      "evidence": "[Export] Nights list"
+    },
+    {
+      "text": "Says \"X instead of Y\"",
+      "passed": true,
+      "evidence": "[Export] Nights listed newest first instead of oldest first when the diary has several nights"
+    },
+    {
+      "text": "Is under 90 characters",
+      "passed": false,
+      "evidence": "93 characters"
+    },
+    {
+      "text": "Has none of \"broken\", \"doesn't work\" or \"issue\"",
+      "passed": true,
+      "evidence": "none found"
+    },
+    {
+      "text": "Is one line",
+      "passed": true,
+      "evidence": "1 line(s)"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 1,
+    "total": 5,
+    "pass_rate": 0.8
+  }
+}

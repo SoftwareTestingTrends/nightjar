@@ -1,0 +1,3 @@
+/tmp/nj-triage-check
+/tmp/nj-triage-check/check.py
+/tmp/nj-triage-check/throwaway.db

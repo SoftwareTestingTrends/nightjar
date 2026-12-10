@@ -1,0 +1,3 @@
+/tmp/nj-triage
+/tmp/nj-triage/probe.py
+/tmp/nj-triage/probe1.db

@@ -1,0 +1,6 @@
+with_skill/run-1: 10/10  ✔ ✔ ✔ ✔ ✔ ✔ ✔ ✔ ✔ ✔
+with_skill/run-2: 9/10  ✔ ✔ ✘ ✔ ✔ ✔ ✔ ✔ ✔ ✔
+with_skill/run-3: 10/10  ✔ ✔ ✔ ✔ ✔ ✔ ✔ ✔ ✔ ✔
+without_skill/run-1: 7/10  ✘ ✔ ✘ ✔ ✔ ✘ ✔ ✔ ✔ ✔
+without_skill/run-2: 8/10  ✘ ✔ ✘ ✔ ✔ ✔ ✔ ✔ ✔ ✔
+without_skill/run-3: 7/10  ✘ ✔ ✘ ✔ ✔ ✘ ✔ ✔ ✔ ✔

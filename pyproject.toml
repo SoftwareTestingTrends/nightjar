@@ -36,8 +36,8 @@ addopts = "-ra"
 
 [tool.ruff]
 line-length = 100
-# Recorded course scripts, kept exactly as they ran
-extend-exclude = ["course-material"]
+# Recorded course scripts and the solutions' quoted code, kept exactly as they ran
+extend-exclude = ["course-material", "solutions"]
 target-version = "py312"
 
 [tool.ruff.lint]

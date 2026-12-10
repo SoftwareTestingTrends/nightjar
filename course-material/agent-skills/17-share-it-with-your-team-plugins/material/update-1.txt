@@ -1,0 +1,16 @@
+## The fix is pushed; plugin.json still says 1.0.0
+$ git pull
+5a287d2 nightjar-qa: point file-bug's hook at CLAUDE_PLUGIN_ROOT, full plugin names in handoffs, eval kit loads the plugin (version left at 1.0.0)
+$ claude plugin marketplace update nightjar-tools
+Updating marketplace: nightjar-tools...Refreshing marketplace cache (timeout: 120s)…
+Cloning repository (timeout: 120s): http://127.0.0.1:8171/nightjar.git
+Replacing the existing marketplace clone…
+Clone complete, validating marketplace…
+✔ Successfully updated marketplace: nightjar-tools
+$ claude plugin update nightjar-qa@nightjar-tools --scope local
+Checking for updates for plugin "nightjar-qa@nightjar-tools" at local scope…
+✔ nightjar-qa is already at the latest version (1.0.0).
+$ ls <plugin cache>/nightjar-tools/nightjar-qa
+1.0.0
+# the cached hook line:
+10:          command: '"${CLAUDE_PROJECT_DIR}"/.claude/skills/file-bug/scripts/check_filing.py'

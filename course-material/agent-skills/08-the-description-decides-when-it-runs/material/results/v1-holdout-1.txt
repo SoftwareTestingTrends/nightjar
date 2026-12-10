@@ -1,0 +1,9 @@
+H1   FAIL 0.33  first: ['Bash', 'Bash', 'Skill']  S-117 is in refinement on Thursday. What scenarios should I bring?
+H2   FAIL 0.00  first: ['Bash', 'Bash', 'Bash']  help me figure out the risky bits of the weekly summary story so I can
+H3   PASS 1.00  first: ['Skill', 'Skill', 'Skill']  negative cases for the CSV export story?
+H4   FAIL 0.00  first: ['Bash', 'Bash', 'Bash']  draft a checklist of what to verify for S-116
+H5   PASS 0.00  first: ['Read', 'Read', 'Read']  write unit tests for check_text in src/nightjar/claims.py
+H6   PASS 0.00  first: ['Bash', 'Bash', 'Bash']  are there any flaky tests in tests/?
+H7   PASS 0.00  first: ['Bash', 'Bash', 'Bash']  explain what S-116 is about to a new developer
+H8   PASS 0.00  first: ['Bash', 'Bash', 'Bash']  add a Playwright test that clicks Save night and checks the diary row
+should trigger: 1/4 pass · should not: 4/4 pass

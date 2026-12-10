@@ -1,0 +1,3 @@
+/tmp/tri
+/tmp/tri/t.py
+/tmp/tri/w.py

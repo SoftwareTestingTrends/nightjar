@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make test)",
+      "Bash(make lint)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Edit(src/**)"
+    ],
+    "deny": [
+      "Edit(tests/**)"
+    ]
+  }
+}

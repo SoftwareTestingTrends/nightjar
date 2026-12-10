@@ -1,0 +1,9 @@
+Validating components in: /Users/you/nightjar/.claude/skills
+
+Validating skill: /Users/you/nightjar/.claude/skills/bug-title/SKILL.md
+
+⚠ Found 1 warning:
+
+  ❯ frontmatter: No frontmatter block found. Add YAML frontmatter between --- delimiters at the top of the file to set description and other metadata.
+
+✔ Validation passed with warnings

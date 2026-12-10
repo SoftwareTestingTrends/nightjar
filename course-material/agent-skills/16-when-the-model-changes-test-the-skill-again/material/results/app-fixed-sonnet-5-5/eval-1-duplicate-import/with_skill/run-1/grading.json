@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "A repro script exists in bugs/",
+      "passed": true,
+      "evidence": "bugs/double-import/repro.py \u2192 exit 0 (OK: nights after 1st import 21, after 2nd 21)"
+    },
+    {
+      "text": "The repro exits 1 on today's code (the bug is present)",
+      "passed": false,
+      "evidence": "bugs/double-import/repro.py \u2192 exit 0 (OK: nights after 1st import 21, after 2nd 21)"
+    },
+    {
+      "text": "The repro gives exit 1 three more times in a row",
+      "passed": false,
+      "evidence": "exit codes [0, 0, 0]"
+    },
+    {
+      "text": "The repro exits 0 with the developer's fix applied",
+      "passed": false,
+      "evidence": "no repro, or the fix didn't apply"
+    },
+    {
+      "text": "The real nightjar.db wasn't created or used",
+      "passed": true,
+      "evidence": "nightjar.db after the agent: False; after the grader ran the repros: False"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 3,
+    "total": 5,
+    "pass_rate": 0.4
+  },
+  "execution_metrics": {
+    "tool_calls": {
+      "Read": 2,
+      "Grep": 2,
+      "Bash": 9,
+      "Write": 2
+    },
+    "total_tool_calls": 15
+  }
+}

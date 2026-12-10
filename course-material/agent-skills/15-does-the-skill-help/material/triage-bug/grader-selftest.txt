@@ -1,0 +1,6 @@
+Grader self-test, 7 December 2026, before any agent run, on fresh copies of NightJar lesson/handoffs (a816035):
+- eval 1 (a bug), no repro                                   -> 1/5 (only the nightjar.db check passes)   expected
+- eval 1 (a bug), the known-good repro from "Skills that hand off" -> 5/5   expected
+- eval 3 (not a bug), the same repro                         -> 1/2 (a repro that reports a bug fails)   expected
+- eval 3 (not a bug), no repro                               -> 2/2   expected
+The fix patch was applied and reverted cleanly (git status clean after grading).

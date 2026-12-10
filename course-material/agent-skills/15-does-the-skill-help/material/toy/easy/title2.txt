@@ -1,0 +1,1 @@
+[Export] Nights newest first instead of oldest first when diary has several nights

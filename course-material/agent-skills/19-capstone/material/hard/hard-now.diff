@@ -1,0 +1,107 @@
+diff --git a/plugins/nightjar-qa/skills/browser-check/SKILL.md b/plugins/nightjar-qa/skills/browser-check/SKILL.md
+index ee77ff2..5b97c14 100644
+--- a/plugins/nightjar-qa/skills/browser-check/SKILL.md
++++ b/plugins/nightjar-qa/skills/browser-check/SKILL.md
+@@ -20,7 +20,7 @@ These come first because a browser check reads text that anyone could have writt
+ 
+ 1. Write the flow as numbered steps, each with its expected result, before you open the browser. Take expected results from the request or the story; if neither says, ask rather than guess.
+ 2. Write a Playwright script (Python, sync API) in a temporary folder outside the repository. After every step, take a full-page screenshot into `evidence/<flow-name>/NN-<step>.png` and print what the page showed for each check.
+-3. Run it with the helper, from the repository root: `python3 ${CLAUDE_SKILL_DIR}/scripts/with_app.py [--csv FILE] -- uv run python <your script> {url}`. The helper starts NightJar with an empty test database (loading the CSV first if you give one), puts the address where `{url}` is, and stops the app afterwards. Run it with `--help` if you need the options; you don't need to read its source.
++3. Run it with the helper, from the repository root: `python3 ${CLAUDE_SKILL_DIR}/scripts/with_app.py [--csv FILE] -- uv run python <your script> {url}`. The helper starts NightJar with an empty test database (loading the CSV first if you give one), puts the address where `{url}` is, and stops the app afterwards. For a case that depends on today's date or the time, add `--now` with that case's time and its UTC offset, and start the app once per value. Run it with `--help` if you need the options; you don't need to read its source.
+ 4. Open each screenshot and look at it before you judge that step.
+ 5. Report:
+    - a table: #, Step, Expected, Actual (quote the page), Result (PASS or FAIL), Screenshot
+diff --git a/plugins/nightjar-qa/skills/browser-check/scripts/with_app.py b/plugins/nightjar-qa/skills/browser-check/scripts/with_app.py
+index ff08d41..d0bbd9e 100644
+--- a/plugins/nightjar-qa/skills/browser-check/scripts/with_app.py
++++ b/plugins/nightjar-qa/skills/browser-check/scripts/with_app.py
+@@ -2,11 +2,13 @@
+ """Start NightJar on a free port with an empty, throwaway database, run a command,
+ then stop the app.
+ 
+-    python3 with_app.py [--csv nights.csv] -- <command, with {url} where the app's address goes>
++    python3 with_app.py [--csv nights.csv] [--now TIME] -- <command, with {url} for the address>
+ 
+ Run it from the NightJar repository root. The app gets a fresh SQLite file in a temporary
+ folder (never the real nightjar.db) and the offline mock coach. With --csv, the nights in
+-that file are loaded before the command runs. The exit code is the command's.
++that file are loaded before the command runs. With --now, the app's clock is fixed at TIME
++(ISO 8601 with its UTC offset, such as 2026-11-19T23:59-05:00), so "today" and the nudge
++use it. The exit code is the command's.
+ 
+ Example:
+     python3 with_app.py -- uv run python /tmp/check.py {url}
+@@ -21,6 +23,7 @@ import sys
+ import tempfile
+ import time
+ import urllib.request
++from datetime import datetime
+ 
+ LOAD_CSV = (
+     "import sys; from nightjar.diary import Diary, parse_csv; "
+@@ -29,6 +32,17 @@ LOAD_CSV = (
+     "print(f'loaded {n} nights')"
+ )
+ 
++FIXED_CLOCK_APP = """from datetime import datetime
++
++from nightjar.web import create_app
++
++NOW = datetime.fromisoformat({now!r})
++
++
++def app():
++    return create_app(clock=lambda: NOW)
++"""
++
+ 
+ def free_port():
+     with socket.socket() as s:
+@@ -39,6 +53,7 @@ def free_port():
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+     parser.add_argument("--csv", help="diary CSV to load first (bedtime,wake_time,timezone,notes)")
++    parser.add_argument("--now", help="fix the app's clock, e.g. 2026-11-19T23:59-05:00")
+     parser.add_argument(
+         "command", nargs=argparse.REMAINDER, help="command to run; {url} becomes the app's URL"
+     )
+@@ -48,6 +63,8 @@ def main():
+         parser.error("give the command to run after --")
+     if not os.path.exists("pyproject.toml"):
+         sys.exit("Run this from the NightJar repository root.")
++    if args.now and datetime.fromisoformat(args.now).tzinfo is None:
++        parser.error("--now needs a UTC offset, such as 2026-11-19T23:59-05:00")
+ 
+     work = tempfile.mkdtemp(prefix="nightjar-check-")
+     db = os.path.join(work, "check.db")
+@@ -55,6 +72,11 @@ def main():
+     if args.csv:
+         subprocess.run(["uv", "run", "python", "-c", LOAD_CSV, db, args.csv], env=env, check=True)
+ 
++    app = ["nightjar.web:create_app"]
++    if args.now:
++        with open(os.path.join(work, "fixed_clock.py"), "w", encoding="utf-8") as f:
++            f.write(FIXED_CLOCK_APP.format(now=args.now))
++        app = ["fixed_clock:app", "--app-dir", work]
+     port = free_port()
+     url = f"http://127.0.0.1:{port}"
+     server = subprocess.Popen(
+@@ -62,7 +84,7 @@ def main():
+             "uv",
+             "run",
+             "uvicorn",
+-            "nightjar.web:create_app",
++            *app,
+             "--factory",
+             "--port",
+             str(port),
+@@ -81,7 +103,8 @@ def main():
+         else:
+             print("NightJar didn't start within 30 seconds.", file=sys.stderr)
+             return 1
+-        print(f"NightJar is running at {url} with an empty test database.", flush=True)
++        clock = f", clock fixed at {args.now}" if args.now else ""
++        print(f"NightJar is running at {url} with an empty test database{clock}.", flush=True)
+         return subprocess.run([part.replace("{url}", url) for part in command], env=env).returncode
+     finally:
+         server.terminate()

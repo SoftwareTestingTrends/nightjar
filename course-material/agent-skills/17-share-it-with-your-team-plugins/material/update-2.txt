@@ -1,0 +1,49 @@
+## Version 1.1.0 is pushed
+$ git pull
+eb4c407 nightjar-qa 1.1.0: release the hook and handoff fixes
+$ claude plugin marketplace update nightjar-tools
+Updating marketplace: nightjar-tools...Refreshing marketplace cache (timeout: 120s)…
+Cloning repository (timeout: 120s): http://127.0.0.1:8171/nightjar.git
+Replacing the existing marketplace clone…
+Clone complete, validating marketplace…
+✔ Successfully updated marketplace: nightjar-tools
+$ claude plugin update nightjar-qa@nightjar-tools --scope local
+Checking for updates for plugin "nightjar-qa@nightjar-tools" at local scope…
+✔ Plugin "nightjar-qa" updated from 1.0.0 to 1.1.0 for scope local (/Users/you/nightjar). Restart to apply changes.
+$ ls <plugin cache>/nightjar-tools/nightjar-qa
+1.0.0
+1.1.0
+# the cached hook lines:
+1.0.0/skills/file-bug/SKILL.md:10:          command: '"${CLAUDE_PROJECT_DIR}"/.claude/skills/file-bug/scripts/check_filing.py'
+1.1.0/skills/file-bug/SKILL.md:10:          command: '"${CLAUDE_PLUGIN_ROOT}"/skills/file-bug/scripts/check_filing.py'
+$ claude plugin list (nightjar-qa only)
+  ❯ nightjar-qa@nightjar-tools
+    Version: 1.1.0
+    Scope: local
+    Status: ✔ enabled
+
+  ❯ nightjar-qa@nightjar-tools
+    Version: 1.0.0
+    Scope: local
+    Status: ✔ enabled
+
+  ❯ nightjar-qa@nightjar-tools
+    Version: 1.0.0
+    Scope: local
+    Status: ✔ enabled
+
+  ❯ nightjar-qa@nightjar-tools
+    Version: 1.0.0
+    Scope: local
+    Status: ✔ enabled
+
+  ❯ nightjar-qa@nightjar-tools
+    Version: 1.0.0
+    Scope: local
+    Status: ✔ enabled
+
+  ❯ nightjar-qa@nightjar-tools
+    Version: 1.0.0
+    Scope: local
+    Status: ✔ enabled
+

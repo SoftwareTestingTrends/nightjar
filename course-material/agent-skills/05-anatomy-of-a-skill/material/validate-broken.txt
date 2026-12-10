@@ -1,0 +1,9 @@
+Validating components in: /Users/you/nightjar/.claude/skills
+
+Validating skill: /Users/you/nightjar/.claude/skills/bug-title/SKILL.md
+
+✘ Found 1 error:
+
+  ❯ frontmatter: YAML frontmatter failed to parse: YAML Parse error: Unexpected EOF. At runtime this skill loads with empty metadata (all frontmatter fields silently dropped).
+
+✘ Validation failed

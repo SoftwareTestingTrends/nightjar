@@ -1,0 +1,16 @@
+PASS  AC1: 4 case(s)
+PASS  AC2: 2 case(s)
+PASS  AC3: 6 case(s)
+FAIL  AC3: more than 5 cases (merge cases, or add a line "More than 5: <reason>")
+PASS  AC4: 4 case(s)
+PASS  AC5: 5 case(s)
+PASS  AC6: 4 case(s)
+PASS  Edge: 2 case(s)
+PASS  Non-functional: 2 case(s)
+PASS  case IDs TC-117-1 to -29 in order
+PASS  every case has an expected result
+PASS  open questions table has 'Proposed answer' and 'Who decides' columns
+PASS  all 10 open questions have a proposed answer and an owner
+PASS  no test code in the document
+
+13 passed, 1 failed

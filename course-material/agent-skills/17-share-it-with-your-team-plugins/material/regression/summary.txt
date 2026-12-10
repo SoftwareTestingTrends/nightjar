@@ -1,0 +1,13 @@
+$ python3 skill-tests/triage-bug/summary.py results
+with_skill: pass rate 100%, 15/15 runs passed everything, 28.9 s, 12.1 turns  [claude-sonnet-5-5, Claude Code 2.1.337]
+    eval-1-duplicate-import: 3/3
+    eval-2-spring-forward-bedtime: 3/3
+    eval-3-autumn-nine-hours: 3/3
+    eval-4-after-midnight-bedtime: 3/3
+    eval-5-quiet-hours-midnight: 3/3
+without_skill: pass rate 85%, 12/15 runs passed everything, 19.2 s, 7.7 turns  [claude-sonnet-5-5, Claude Code 2.1.337]
+    eval-1-duplicate-import: 3/3
+    eval-2-spring-forward-bedtime: 0/3
+    eval-3-autumn-nine-hours: 3/3
+    eval-4-after-midnight-bedtime: 3/3
+    eval-5-quiet-hours-midnight: 3/3

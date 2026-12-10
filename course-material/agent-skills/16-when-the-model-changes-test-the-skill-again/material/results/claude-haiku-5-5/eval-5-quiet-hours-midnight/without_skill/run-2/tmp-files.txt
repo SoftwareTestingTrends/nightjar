@@ -1,0 +1,3 @@
+/tmp/nj_probe_dir
+/tmp/nj_probe_dir/live.py
+/tmp/nj_probe_dir/probe.py

@@ -1,0 +1,1 @@
+/triage-bug My quiet hours are 21:00 to 07:00, and tonight's nudge at 22:15 says "Delivered silently (quiet hours)". I nearly missed it. Shouldn't it make a sound? If it's a real bug, write a minimal script at bugs/<short-name>/repro.py that exits 1 while the bug is present and 0 once it's fixed. If it isn't a bug, say so and don't write one.
