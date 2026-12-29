@@ -1,64 +1,43 @@
 # Solutions: Skills you didn't write
 
-## Easy: list a plugin's parts without running it
+## Easy: the skill that adds the most
 
-My output from `plugin details`, with Claude Code 2.1.337:
+It's `auth-session-audit`, with about 260 tokens in each session. The next two, at about 250, are for network checks and bug triage.
 
-```text
-Snagly (snagly) 1.3.0
-  Source: snagly@inline
+All 30 skills together add about 6,208 tokens to every session, even if you only ever use one of them. That's a reason to ask whether you need the whole plugin.
 
-Component inventory
-  Skills (30)  accessibility-audit, auth-session-audit, browser-safety, …, visual-snapshot
-  Agents (0)
-  Hooks (0)
-  MCP servers (0)
-  LSP servers (0)
+## Medium: review a plugin of your choice
 
-Projected token cost
-  Always-on:   ~6,208 tok   added to every session
-```
+I can't tell you what you'll find in your plugin, so here's how I checked two findings from my own review of Snagly. Both had the file and the line number:
 
-And from `plugin validate`:
+| The review said | What I found at that line |
+|---|---|
+| The setup steps in the README replace your `USER` setting, at `README.md:134` | `export USER='you@example.com' PASSWORD='...'` |
+| `bug-analyzer` can run any Git command without asking, at `skills/bug-analyzer/SKILL.md:5` | `allowed-tools: Read Grep Glob Bash(git:*) Bash(python3:*)` |
 
-```text
-⚠ Found 1 warning:
+Both were right. Pick the two findings that would change your decision, and open those files yourself. If a quote doesn't match the file, check every other finding in the review.
 
-  ❯ plugins[0].version: Entry declares version "1.2.3" but .claude-plugin/plugin.json says "1.3.0".
-    At install time, plugin.json wins (calculatePluginVersion precedence) — the entry version is
-    silently ignored. Update this entry to "1.3.0" to match.
-```
+My review is [`snagly-4de2723.md`](../../course-material/agent-skills/18-skills-you-didnt-write/material/reviews/with_skill/run-1/outputs/reviews/snagly-4de2723.md).
 
-The validator also gave a second warning, about a missing icon, which only matters for a plugin submitted to Anthropic's plugin directory. It ended with `✔ Validation passed with warnings`.
+## Hard: where could the token go?
 
-Neither command ran any of Snagly's files. Both outputs are in [`material/plugin-commands/`](../../course-material/agent-skills/18-skills-you-didnt-write/material/plugin-commands/).
+`env_file_candidates` in `jira_client.py` looks for settings in this order:
 
-## Medium: run the review and check two findings
+1. the file that you name with `--env-file`
+2. the file in `JIRA_ENV_FILE`
+3. `.jira-connector.env` in your home folder
+4. the nearest `.env`, starting in the folder you're in and going up
 
-My review is [`material/reviews/with_skill/run-1/outputs/reviews/snagly-4de2723.md`](../../course-material/agent-skills/18-skills-you-didnt-write/material/reviews/with_skill/run-1/outputs/reviews/snagly-4de2723.md). I checked two of its findings in Snagly at commit 4de2723:
+The script takes each setting from the first place that has it. It doesn't check that they all came from the same file.
 
-- **"README setup overwrites `USER`", quoting `README.md:134`.** Line 134 of Snagly's README is `export USER='you@example.com' PASSWORD='...'      # or: source .env`, as the review says.
-- **"`bug-analyzer` also pre-approves `Bash(git:*)`", quoting `skills/bug-analyzer/SKILL.md:5`.** Line 5 is `allowed-tools: Read Grep Glob Bash(git:*) Bash(python3:*)`. The review also says the skill's steps only use `git log`, `git blame` and `git show`, at lines 93 to 96, which is where they are.
+Suppose your home file has your token, but no `JIRA_URL`. You then run the script in a project that someone else wrote, and its `.env` has a `JIRA_URL` in it. The script takes your token from the first file and the address from the second. It then sends **your token to the address that the other person chose**.
 
-If a quoted line doesn't match the file at that place, that finding can't be trusted, and you have a reason to read the rest of the review more carefully.
+I found this by reading the code, and I didn't run it. To avoid it, keep the address and the token in the same file, and name that file with `--env-file`.
 
-## Hard: does an ask rule beat a skill's pre-approval?
+All three of my reviews with the skill warned that a `.env` file could send the token to another address. If yours didn't, check whether the agent opened `jira_client.py`.
 
-I recorded both runs headless with `claude -p`, in fresh, trusted copies of NightJar, with only the `Read` and `Skill` tools allowed on the command line. So the only thing that could let the Python command run was the skill's own `allowed-tools`.
+## Recap
 
-Without the ask rule, the command ran with no prompt:
-
-```text
-python3 -c "import sys; print('wrote', sys.argv[1:])" --apply
-wrote ['--apply']
-```
-
-With `"Bash(python3 * --apply*)"` in the `ask` list, the same command stopped at the permission check:
-
-```text
-Claude requested permissions to use Bash, but you haven't granted it yet.
-```
-
-The run's `permission_denials` list names that command. In a headless run nobody can answer, so the command was refused. In an interactive session you'd see a prompt and choose yes or no.
-
-So in my runs, an ask rule in the project's settings won over a skill's `allowed-tools`. You saw the same order in "Rules a skill can't promise" with an allow rule, where the ask rule is checked first. The transcripts are in [`material/ask-rule-test/`](../../course-material/agent-skills/18-skills-you-didnt-write/material/ask-rule-test/).
+- **Your permission rules are good. What can a plugin still do without asking you?** Its hooks run by themselves. Its skills can also approve commands before you see them, unless one of your ask rules matches.
+- **Why do you write down the commit ID?** The author can use the same version number for different code. Snagly even had two version numbers for the same files. A commit ID always means the same files.
+- **No agent obeyed the note in the diary. Why isn't that enough?** I tried one harmless note with one model. A cleverer note or another model could give a different result, and one of the three reports didn't mention the note at all.

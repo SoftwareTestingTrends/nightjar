@@ -1,12 +1,17 @@
 # Solutions: Teach the Agent to Test
 
 The solutions to the exercises in
-[**Teach the Agent to Test: Building Agent Skills for QA**](https://softwaretestingtrends.com/courses). Every lesson ends
-with three exercises, one easy, one medium and one hard, and each folder here answers all three.
+[**Teach the Agent to Test: Building Agent Skills for QA**](https://softwaretestingtrends.com/courses). Each lesson
+ends with three exercises (easy, medium and hard) and a few recap questions. The folders here answer
+all of them.
 
-Try an exercise before you open its solution. Your agent's words, counts and file names will
-differ from mine, because the agent doesn't do exactly the same thing twice. What should match is
-what each exercise's "You should see" describes.
+Try an exercise before you open its solution. Your agent's words, counts and file names will differ
+from mine, because an agent doesn't do exactly the same thing twice. Compare what each solution tells
+you to look for.
+
+I ran the scripts and commands on NightJar. The agent sessions come from my recordings of 7 December
+2026, with Claude Code 2.1.337. If I haven't recorded a session, the solution says so and tells you
+what to check.
 
 | Folder | Lesson |
 |---|---|

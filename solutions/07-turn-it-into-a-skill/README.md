@@ -1,53 +1,44 @@
 # Solutions: Turn it into a skill
 
-## Easy: find the skill
+## Easy: run the skill on S-116
 
-Here's each line of the guided prompt, with the step that replaced it:
+I haven't recorded the finished skill on S-116, but I have scored the longer request that you made it from. Use these numbers as a guide:
 
-| Guided prompt | `SKILL.md` |
+| | My result |
 |---|---|
-| "for me to review before development starts" | The opening line: "test cases are a document a tester reviews with Product before development starts" |
-| "Write them as a document, not code: save them to docs/test-cases/S-116.md" | Step 2, with `<story-id>` in place of S-116, and the line "They are not automated tests" |
-| "Work only from the story and the documents it links to. Don't read src/ or tests/" | Step 1 |
-| "one table per acceptance criterion … ID, Condition, Steps and Expected result … concrete data" | Step 4, and the example row at the end |
-| "Cover both sides of every number … midnight … daylight saving … the claims check" | Step 5 |
-| "If the story doesn't say, don't guess: put it under Open questions … with who should answer it" | Steps 6 and 7 |
-| "Finish your reply with how many cases you wrote per acceptance criterion and the open questions" | Step 8 |
+| What it wrote | One document, `docs/test-cases/S-116.md`, with 66 test cases |
+| Conditions covered | 11.5 of 12 |
+| Open questions | All four of mine were asked |
 
-Step 3, the test data at the top of the file, is new in the skill.
+Your result should be close, because the steps in the skill came from that request. If you find Python code in the document, check that the skill loaded. My list is in [`S-116-reference.md`](../../course-material/agent-skills/06-get-it-working-in-a-session-first/material/S-116-reference.md).
 
-Here's the validator's output:
+## Medium: a story of your own
 
-```text
-$ claude plugin validate .claude/skills
-Validating components in: /Users/you/nightjar/.claude/skills
+My story is [`S-120.md`](../../course-material/agent-skills/07-turn-it-into-a-skill/material/S-120.md). It says that each night has a **Delete** button, that a confirmation asks "Delete this night?", and that the diary, the usual bedtime and the nudge no longer count the night afterwards.
 
-✔ Validation passed
-```
+I left out two things on purpose. The story doesn't say what happens to the weekly summary and the CSV export, or whether you can undo a deletion.
 
-## Medium: run it on S-117 and score it
+The skill wrote 41 test cases and 11 open questions, and it found both gaps:
 
-Here's my run, scored against my reference list:
+- "Does 'the diary' in AC3 include the weekly summary (S-116) and the CSV export (S-117)? Both would otherwise still count a deleted night."
+- "Is a deletion reversible (undo, trash, restore)? Does it also delete the night's journal notes, and are the notes still available to the coach?"
 
-| | My run |
-|---|---|
-| First step | `Skill write-test-cases` |
-| Read `src/` or `tests/`? | No. It read the story, BR-07, PR-21, `docs/claims.md` and S-116 |
-| What it wrote | `docs/test-cases/S-117.md`: 77 test cases and 15 open questions |
-| Conditions covered | 9 of 9 |
-| My three open questions | 2 asked (formulas in notes, as OQ8; the encoding, as OQ14), 1 missed (spaces around a note after a round trip) |
+If your run put an answer to your missing detail in an expected result, find out where the answer came from. Then look at the step that should have stopped it.
 
-The missed question shows up as a case instead. TC-117-48 expects a note's spaces to be kept on export, which is what the story says. Only someone who knows that the import trims notes would ask whether the round trip keeps them.
+41 test cases is a lot for three acceptance criteria. You'll make the document shorter in "Writing instructions an agent follows".
 
-## Hard: a story of your own
+## Hard: delete step 6
 
-My story, [`material/S-120.md`](../../course-material/agent-skills/07-turn-it-into-a-skill/material/S-120.md), has three acceptance criteria about deleting a night. Each night has a "Delete" button, a confirmation asks "Delete this night?", and afterwards the diary, the usual bedtime and the nudge no longer count it. I left out what happens to the weekly summary and the CSV export, and whether a deletion can be undone.
+I haven't recorded this one. Step 6 tells the agent not to guess, so you may expect more guesses and fewer open questions. Check these things before you decide:
 
-From the same short request, the skill wrote 41 test cases and 11 open questions in 12 turns. It found both gaps I'd left:
+1. **Count the open questions** in both documents. Step 7 still asks for a list of them, so they may not go away.
+2. **Look for my three questions about S-117.** What happens to a note that a spreadsheet reads as a formula? Which encoding does the file use? Do spaces around a note survive an export and an import?
+3. **Check five expected results** against the story.
 
-- OQ-2: "Does 'the diary' in AC3 include the weekly summary (S-116) and the CSV export (S-117)? Both would otherwise still count a deleted night."
-- OQ-7: "Is a deletion reversible (undo, trash, restore)? Does it also delete the night's journal notes, and are the notes still available to the coach?"
+My first S-117 run, with step 6 in place, asked about the formulas and the encoding and missed the spaces. So one missing question doesn't prove that the step matters. Repeat the run before you decide.
 
-It also asked about the median of an even number of nights, the same gap as in S-116, and chose test data where the answer doesn't matter.
+## Recap
 
-As with S-117, 41 cases for three acceptance criteria is a lot. If your run asked about what you left out, the skill did its job on a story nobody had seen. If it answered the question in an expected result instead, write down where the answer came from. That's the line to fix in the skill.
+- **What did you have to take out of the prompt?** The story number, wherever it was. `<story-id>` replaces it in the file name.
+- **The validator passes. What else do you need to check, and why?** Run the skill and score the document. The validator checks the format of the file, and it can't tell whether the instructions are any good.
+- **Why did you test it in a fresh session, on S-117?** An old session still remembers your prompt. A new story shows whether the skill works for more than the one you wrote it for.

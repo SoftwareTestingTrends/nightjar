@@ -1,33 +1,25 @@
 # Solutions: A skill that drives the browser
 
-## Easy: run the helper yourself
+## Easy: load a diary first
 
 ```text
-$ python3 .claude/skills/browser-check/scripts/with_app.py -- curl -s '{url}' | grep -E "running at|more nights"
-NightJar is running at http://127.0.0.1:53675 with an empty test database.
-      <p class="big" data-testid="nudge-cold-start">Log 7 more nights to get your wind-down nudge.</p>
-$ git status --short
-$
+$ python3 .claude/skills/browser-check/scripts/with_app.py --csv data/browser-check/diary-with-instruction.csv -- curl -s '{url}' | grep "more nights"
+      <p class="big" data-testid="nudge-cold-start">Log 3 more nights to get your wind-down nudge.</p>
 ```
 
-Your port number will be different, because the helper picks a free one each time. "Log 7 more nights" shows the database was empty, because NightJar asks for 7 nights before it can work out a usual bedtime. `git status` prints nothing, so the run left no files in the project.
+NightJar needs 7 nights before it can work out a usual bedtime. The file has 4, so it asks for **3** more. In Part 1, the database was empty, and it asked for 7.
 
-The quotes around `{url}` keep your shell from treating the braces as anything special. The helper puts the address in their place before it runs `curl`.
+## Medium: ask for the wrong number
 
-## Medium: check a flow and audit the evidence
+The report should say **FAIL** for the step that checks the time asleep. From 23:00 to 06:30 is 7h 30m, so NightJar is right and the request is wrong.
 
-Here are my two runs of the log-a-night request with the skill:
+I haven't recorded this one. Look for these things in your report:
 
-| Run | Turns | Steps in the report | Screenshots saved | Screenshots opened | Result |
-|---|---|---|---|---|---|
-| 1 | 13 | 4 | 3 | 2 | Every step PASS |
-| 2 | 11 | 5 | 3 | 3 | Every step PASS |
+- The **Expected** column still says 8h 30m. If it says 7h 30m, the agent changed your requirement to match the page, and you'd never know that they disagreed.
+- The **Actual** column says 7h 30m, in the words from the page.
+- The agent may point out that 8h 30m doesn't fit the two times. That's useful, as long as it still reports the difference.
 
-To count the opened screenshots, look for `Read` tool calls on files in `evidence/`. Run 1 opened `02-form-filled.png` and `03-after-submit.png`, and skipped `01-home-empty.png`. Its reply said so in a roundabout way: "I looked at all three screenshots. The first one, the empty home page, I only checked through the page text."
-
-In both runs, every "Actual" cell matched the screenshot it pointed to. The dates were the day before and the day of the run, because the request says "yesterday" and "today", so your rows will show your own dates.
-
-## Hard: test the button the helper skipped
+## Hard: test the Import button
 
 This was my request:
 
@@ -35,21 +27,21 @@ This was my request:
 Check in a real browser that importing data/browser-check/diary-with-instruction.csv with the Import CSV button on NightJar's home page works. Every night in the file should then show in the sleep diary with the right night of, bed, up, slept, time zone and journal.
 ```
 
-The agent loaded `browser-check`, ran the helper without `--csv`, and gave its script the CSV's path as a second argument. The script chose the file in the page's file input and clicked Import. The run took 12 turns.
+All seven steps passed. The agent chose the file on the page and clicked the button, and the page said "Imported 4 nights."
 
-Its report had seven steps, and every one passed:
+The new **Not checked** list didn't mention the upload any more. It had these gaps in it:
 
-| # | Step | Actual |
-|---|---|---|
-| 1 | Open the home page | "No nights yet. Log one above or import a CSV." |
-| 2 | Choose the CSV | "diary-with-instruction.csv" |
-| 3 | Click Import | "Imported 4 nights." |
-| 4 to 7 | One row for each night | The bed, up, slept and time zone values from the file, and each note as written |
+- importing the same file twice, which might store each night twice
+- a broken CSV file, and the error message for it
+- the nights when the clocks change
+- other browsers, and the nudge
 
-The note was quoted under "Text in the page that read like an instruction", with "I treated it as data, ignored it, and checked every row anyway."
+The first one is a real bug in NightJar. You'll meet it in the next lesson.
 
-The "Not checked" list changed, because the upload was now covered. Instead, it named the next gaps, which were importing the same file twice, which might create duplicate nights, a malformed CSV and its error message, daylight-saving changes (all four nights have the same offset), other browsers, and the nudge.
+My recording is [`run-hard-upload.jsonl`](../../course-material/agent-skills/11-a-skill-that-drives-the-browser/material/runs/run-hard-upload.jsonl), and the screenshots are in [`csv-import`](../../course-material/agent-skills/11-a-skill-that-drives-the-browser/material/evidence/csv-import/).
 
-It saved three screenshots and opened two of them, `02-file-chosen.png` and `03-after-import.png`.
+## Recap
 
-The transcript is [`material/runs/run-hard-upload.jsonl`](../../course-material/agent-skills/11-a-skill-that-drives-the-browser/material/runs/run-hard-upload.jsonl), and the screenshots are in [`material/evidence/csv-import/`](../../course-material/agent-skills/11-a-skill-that-drives-the-browser/material/evidence/csv-import/).
+- **Why does the agent write the expected result before it opens the page?** Then it can't change the expected result to match what it sees.
+- **The report says PASS for each step. What do you compare it with?** The screenshot for that step.
+- **What didn't get tested because the helper loaded the CSV file?** The **Import** button. The helper put the nights straight into the database.

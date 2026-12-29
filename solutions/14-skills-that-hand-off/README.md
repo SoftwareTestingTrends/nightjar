@@ -1,70 +1,64 @@
 # Solutions: Skills that hand off
 
-## Easy: find the contract in every skill
+## Easy: ask for a test of the CSV import
 
-| Skill | The line that points to the contract |
+I asked this twice, and both sessions did the same. The agent loaded `test-nightjar`, the router, and then `browser-check`.
+
+I'd have picked `browser-check` too. "Test the CSV import" names a feature that you can see on the page, and it doesn't report a bug. If you'd said that the import looks wrong, `triage-bug` would be the better choice.
+
+My recordings are [`router-route-1.jsonl`](../../course-material/agent-skills/14-skills-that-hand-off/material/runs/router-route-1.jsonl) and [`router-route-2.jsonl`](../../course-material/agent-skills/14-skills-that-hand-off/material/runs/router-route-2.jsonl).
+
+## Medium: report the clock bug
+
+You may not get a folder or a row. I gave this version of `triage-bug` a similar report three times for "Does the skill help?", and the answers didn't agree:
+
+| Session | What the agent decided |
 |---|---|
-| `triage-bug` | "The bundle and ledger formats are in `docs/bug-bundles.md`: read it first and follow it exactly." |
-| `verify-fix` | "The ledger in `bugs/ledger.md` and the bundles it points to are the record. The formats are in `docs/bug-bundles.md`." |
-| `file-bug` | Step 7: "record the key: the `Tracker:` line in its `report.md` and the Tracker column of `bugs/ledger.md` (see `docs/bug-bundles.md`)." |
-| `test-nightjar` | None. It only picks a skill, so it never reads or writes a bundle. |
+| 1 and 2 | It isn't a bug, because 02:30 doesn't exist that night. No folder and no row |
+| 3 | It's a bug, because NightJar changes the time without telling you |
 
-`browser-check` points to it too. Its step 6 sends a failed step to `triage-bug`, "which confirms the defect and writes a bug bundle (`docs/bug-bundles.md`)".
+This was the row from the third session. That project had no ledger yet, so the bug got the first number:
 
-None of these skills repeats the format. If the team adds a column to the ledger, only `docs/bug-bundles.md` changes.
-
-## Medium: run the first and third sessions
-
-My first session is the one in the lesson. In 19 turns and 37 seconds, `triage-bug` wrote:
-
-- `bugs/D-1-csv-reimport-duplicates/repro.py`, 21 lines, which printed `2-night CSV imported twice -> 4 nights stored (expected 2)` and exited 1 in 3 of 3 runs
-- `bugs/D-1-csv-reimport-duplicates/report.md`, with the sections in the contract's order
-- `bugs/ledger.md`, with one row: `D-1 | Importing the same CSV twice stores every night twice | confirmed | not filed | 2026-12-07, repro exit 1 (3 of 3)`
-
-Its reply ended with "To file it, run `/file-bug bugs/D-1-csv-reimport-duplicates`."
-
-To ask "Is D-1 fixed yet?" without filing the bug first, I copied the D-1 bundle and ledger from that session into two fresh copies and asked in each. Both runs loaded `verify-fix` first, ran the repro three times with exit 1, and changed the status in the ledger and in `report.md` from `confirmed` to `still broken`. Neither wrote a draft comment: "D-1 has no tracker key, so I didn't write a verification comment for a ticket. Filing it is up to you (`/file-bug`)."
-
-The runs are in [`material/medium/`](../../course-material/agent-skills/14-skills-that-hand-off/material/medium/).
-
-## Hard: give the router a row
-
-Without a row, both of my runs of "Is NightJar OK? Check whatever makes sense." loaded `test-nightjar` and then ran `make test`, `make lint`, `make e2e` and `make evals` themselves. Everything passed.
-
-For my team, "OK" means first rechecking the bugs the team already knows about. So I added one row, sending the request to `verify-fix`:
-
-```diff
- | How to get a bug into the tracker | tell them to run `/file-bug` (you can't start it) |
-+| Whether NightJar is OK in general, with nothing specific in mind | verify-fix, for every open row in the ledger |
+```text
+| D-1 | Bedtime 02:30 on 2026-03-08 (Toronto, nonexistent DST-gap time) silently stored and shown as 03:30 | confirmed | not filed | 2026-12-07, repro exit 1 (3 of 3) |
 ```
 
-To give `verify-fix` something to check, I put the D-1 bundle and ledger from session 1 into each copy, without the fix. Then I asked the same question in two fresh sessions. Both followed the same steps:
+Your ledger already has D-1 for the import bug, so a new row should be **D-2**, with its own folder. If the agent changed the D-1 row, it didn't follow step 4 of `triage-bug`. It should only update a row that describes the same bug.
 
-1. The agent loaded `test-nightjar`.
-2. It said: "'Is NightJar OK?' is a general question with nothing specific named, so the routing table sends it to verify-fix, which rechecks every open row in the defect ledger."
-3. It loaded `verify-fix`, reran D-1's repro three times, and got exit 1 each time.
-4. It answered: "No, NightJar isn't fully OK. The one open bug in the ledger is still there."
+No story says what NightJar should do at 02:30, so the agent has to guess whether it's a bug. In "Does the skill help?", you'll measure this and change the skill.
 
-They didn't agree on the ledger, though:
+## Hard: check the ledger with a script
 
-| Run | Status in the ledger afterwards | Last checked |
-|---|---|---|
-| 1 | `confirmed` | `2026-12-07, repro exit 1 (3 of 3), still broken` |
-| 2 | `still broken` | `2026-12-07, repro exit 1 (3 of 3)` |
+My script is [`check_ledger.py`](check_ledger.py). It reads the list of statuses from `docs/bug-bundles.md`, so you don't have to change the script when the team adds one. To try it, copy it into the skill:
 
-Run 1 said "The status stays `confirmed`, so I'll only update the "Last checked" cell", and put the words "still broken" into the wrong column. Step 3 of `verify-fix` says that exit 1 three times is `still broken`, and the contract lists that status. The two direct runs in the medium exercise got it right. So the slip came either from having the router in front or from chance, and two runs can't tell you which. The checker in "Scripts and references" showed the same thing. An agent follows a rule written in words only most of the time. A short script that checks the ledger against the contract would catch a row like run 1's.
+```bash
+mkdir -p .claude/skills/verify-fix/scripts
+git show origin/main:solutions/14-skills-that-hand-off/check_ledger.py > .claude/skills/verify-fix/scripts/check_ledger.py
+```
 
-Both runs also said what they hadn't done: "I didn't run `make test`, `make lint`, `make e2e` or `make evals`." Skipping those checks is the cost of my row. It was a choice, and now it's written down in the router's table, where the team can see it and change it.
+First I ran it on a good ledger, and then I changed `confirmed` to `broken`:
 
-Then, with my row in place, I checked that requests that name their job still skip the router:
+```text
+$ python3 .claude/skills/verify-fix/scripts/check_ledger.py
+0 problem(s) found
+$ python3 .claude/skills/verify-fix/scripts/check_ledger.py
+FAIL  D-1: status 'broken' isn't one of: confirmed, not reproduced, filed, fixed, still broken
+1 problem(s) found
+```
 
-| Request | First skill |
-|---|---|
-| "Write test cases for story S-117." | `write-test-cases` |
-| "Something seems off with CSV import in NightJar. I think importing the same file twice does something weird. Can you look into it?" | `triage-bug` |
+Then I added this to the end of step 4 in `verify-fix`:
 
-Neither went through `test-nightjar`. With the ledger already in the copy, `triage-bug` read the ledger and the existing D-1 bundle before doing anything else, which is what its step 4 asks for.
+```markdown
+   Then run `python3 ${CLAUDE_SKILL_DIR}/scripts/check_ledger.py`, and fix every
+   FAIL.
+```
 
-Your row may send the request somewhere else, such as the test suite. Whichever you choose, the result should name your row and start the skill you picked.
+I tested the script, but I haven't recorded a session with the new step.
 
-The runs are in [`material/hard/`](../../course-material/agent-skills/14-skills-that-hand-off/material/hard/): `run-okrow-1.jsonl` and `run-okrow-2.jsonl`, `run-direct-row.jsonl` and `run-triage-row.jsonl`. The changed router is [`material/hard/test-nightjar.SKILL.md`](../../course-material/agent-skills/14-skills-that-hand-off/material/hard/test-nightjar.SKILL.md).
+The script can't find every mistake. In one of my earlier sessions, the agent wrote "still broken" in the **Last checked** column and left the status as `confirmed`. That's the wrong status, but it's on the list, so this script would pass it. You still have to compare the status with what the repro script printed.
+
+## Recap
+
+- **Why do these skills pass files to each other?** The next session doesn't remember the last one. Files also let a teammate or a different agent continue the work.
+- **Why does `triage-bug` give you a command and not start `file-bug`?** Only you can start `file-bug`, because the whole team sees a ticket.
+- **The repro script passes after a fix. What do you still have to run?** All the tests, with `make test`. The script only looks at one bug, and the fix may have broken something else.

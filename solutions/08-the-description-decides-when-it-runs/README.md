@@ -1,37 +1,53 @@
 # Solutions: The description decides when it runs
 
-## Easy: write four requests
+## Easy: two requests and two near-misses
 
-Here are four of mine, from the held-out sets:
-
-| Request | Should load the skill? | Why |
+| Request | Should it load? | Why |
 |---|---|---|
-| negative cases for the CSV export story? | Yes | Planning what to test for a story, in a tester's own words |
-| draft a checklist of what to verify for S-116 | Yes | The same job, asked for as a checklist |
-| write unit tests for check_text in src/nightjar/claims.py | No | It asks for test code, which the skill says it isn't for |
-| turn docs/test-cases/S-116.md into pytest tests | No | It starts from test cases that already exist and asks for automated tests |
+| `negative cases for the CSV export story?` | Yes | It plans what to test for a story |
+| `draft a checklist of what to verify for S-116` | Yes | It's the same job with another name |
+| `write unit tests for check_text in src/nightjar/claims.py` | No | It asks for test code |
+| `turn docs/test-cases/S-116.md into pytest tests` | No | The test cases already exist, and it asks for code |
 
-Both near-misses share words with the skill, such as "tests", "test cases" and "S-116", so they're worth running. A request about the weather shares nothing, so it can't show you a description that's too broad.
+Both near-misses share words with the skill, such as "tests" and "test cases". That's what makes them useful.
 
-## Medium: run the training set
+## Medium: test your four requests
 
-Here's my run of version 3 on the training set:
+Use the same format as in the lesson, and give each request its own `id`. With my last description, 9 of the 10 requests that should load the skill passed, and so did all 10 near-misses. This was the one that failed:
 
 ```text
-T5   FAIL 0.00  first: ['Read', 'Read', 'Read']  list the edge cases we need to check for docs/stories/S-116.md
-...
-should trigger: 9/10 pass · should not: 10/10 pass
+FAIL 0.00  first: ['Read', 'Read', 'Read']  list the edge cases we need to check for docs/stories/S-116.md
 ```
 
-Every other should-trigger request loaded the skill as its first move in all three runs, and every near-miss stayed out. The full output is in [`material/results/v3-train.txt`](../../course-material/agent-skills/08-the-description-decides-when-it-runs/material/results/v3-train.txt).
+I let it run on twice more. One run read the story and answered in the chat. The other read the story, loaded the skill as its second step, and wrote the document.
 
-T5 names the story's file, so the agent's first move was to read that file, and the first-move rule counts that as a fail.
+The request names a file, so the agent opened that file first. The test only looks at the first step, so it counts that as a failure. For this request, a list in the chat is a good answer too. I'd change what I expect and keep the description. If your team always wants a document, change the description, and test every request again.
 
-## Hard: follow one miss
+The full output is in [`v3-train.txt`](../../course-material/agent-skills/08-the-description-decides-when-it-runs/material/results/v3-train.txt).
 
-I let T5 run on twice with version 3:
+## Hard: a description for your own work
 
-- **Run 1** read the story and answered in the chat with a list of edge cases, in 2 turns. It worked from the story only and flagged a real question: "from seven days ago up to and including last night" could mean 7 nights or 8.
-- **Run 2** read the story, then loaded `write-test-cases` at step 2, and wrote `docs/test-cases/S-116.md` with 55 test cases.
+Here's an example for a skill that writes release notes. I wrote the requests first:
 
-So the same request gets a document one time and a list in the chat the next. For "list the edge cases", a list in the chat is a reasonable answer, so I'd change the label of T5 rather than the description. If your team wants every one of these requests to end in a reviewed document, change the description instead, and run the whole set again.
+| Request | Should it load? |
+|---|---|
+| `write the release notes for 2.4` | Yes |
+| `what changed since the last release? I need to tell support` | Yes |
+| `summarise this sprint's tickets for customers` | Yes |
+| `add a line to CHANGELOG.md for my fix` | No |
+| `is 2.4 ready to release?` | No |
+| `write a commit message` | No |
+
+Then I wrote the description:
+
+```text
+Turns the finished tickets of a release into release notes that customers and support can read. Use whenever someone needs to tell people outside the team what changed, even if they never say "release notes". Not for commit messages, changelog lines or deciding whether a release is ready.
+```
+
+I haven't run this one. It shows the order of the work. Because the near-misses came first, I knew what to put in the last sentence.
+
+## Recap
+
+- **Why is "automate TC-116-30" a better test than a question about the weather?** It uses words that are close to the skill's job, so a description that's too wide would load the skill by mistake. The weather would never load it.
+- **I added "scenarios", and the request about scenarios passed. Why doesn't that prove much?** I'd already seen that request fail, and I copied its word. Other words that I hadn't added still failed.
+- **A request fails the trigger test. What do you look at first?** Follow the session past its first step. Then ask whether what the agent did was wrong.

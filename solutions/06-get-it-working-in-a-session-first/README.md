@@ -1,53 +1,48 @@
 # Solutions: Get it working in a session first
 
-## Easy: conditions, cases and questions for the nudge
+## Easy: AC3 of S-114
 
-S-114 AC3 says: "During the user's quiet hours / Do Not Disturb, the nudge is delivered silently (flag), not skipped."
+AC3 says that during quiet hours, "the nudge is delivered silently (flag), not skipped".
 
-Test conditions:
+**Two conditions**
 
-1. A nudge that falls inside quiet hours is delivered silently.
-2. A nudge that falls inside quiet hours is still delivered, not skipped.
-3. A nudge that falls just outside quiet hours is delivered with sound.
+1. A nudge inside the quiet hours is silent.
+2. A nudge inside the quiet hours is still delivered.
 
-A test case for the first condition:
+**A test case for the first condition**
 
 | Condition | Steps | Expected result |
 |---|---|---|
-| A nudge inside quiet hours is silent | Set quiet hours from 22:00 to 07:00. Log 7 nights in Toronto with a bedtime of 23:00. Open the home page. | The nudge panel says 22:15 and shows "Delivered silently (quiet hours)." |
+| A nudge inside quiet hours is silent | Log 7 nights in Toronto with a bedtime of 23:00. Set quiet hours from 22:00 to 07:00. Open the home page. | The panel shows 22:15 and "Delivered silently (quiet hours)." |
 
-Open questions:
+**An open question**
 
-- When quiet hours wrap midnight, such as 22:00 to 07:00, is a nudge at exactly 22:00 inside them? The story doesn't say whether the start time is included.
-- If the user changes their quiet hours in the evening, does tonight's nudge follow the new hours straight away?
+Is a nudge at exactly 22:00 inside quiet hours that start at 22:00? The story doesn't say. The product owner should answer.
 
-A product owner answers these, because they're about what the feature should do.
+## Medium: remove the line about open questions
 
-## Medium: write your own reference list for S-116
+I haven't recorded the longer request without that line. My short request didn't have it either, so its result shows you what to look for. The agent guessed the answers to two of my four questions:
 
-My list is in the lesson and in [`material/S-116-reference.md`](../../course-material/agent-skills/06-get-it-working-in-a-session-first/material/S-116-reference.md). Here are some conditions you might have that aren't on my list. They're worth keeping:
+- **Q1:** which bedtime is in the middle when there's an even number of nights
+- **Q4:** how the page shows 10 hours or more, or less than 1 hour
 
-- A night longer than 16 hours can't be logged, so it never reaches the summary.
-- A night was logged in London, and the user is now in Toronto. Check which "today" applies and which night-of date the night gets.
-- The summary's wording is right with exactly 1 night and with 0 nights.
+Neither guess was in the agent's reply. I found them inside the tests, as expected results. Go through your own four questions, and look for each one in the **Expected result** column. If a value isn't in the story, the agent guessed it.
 
-These conditions are easy to leave out:
+## Hard: run it twice more
 
-- The night of tonight is left out of the window (part of R1).
-- The usual bedtime is right when most bedtimes are after midnight (R5).
-- The summary updates after a new night is logged (part of R12).
+I scored one run of the longer request. It covered 11.5 of my 12 conditions. The half that it missed was part of R1, because it had no test case for a night that's logged for tonight.
 
-## Hard: run both requests and score them
+Put your three runs next to each other in a table like this one:
 
-Here are my scores against my own reference list:
+| Condition | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| R1 | Half | | |
+| R2 | Yes | | |
 
-| | Plain request | Guided prompt |
-|---|---|---|
-| What it wrote | 27 Python test functions in two files, all skipped, plus an edit to `docs/traceability.md` | `docs/test-cases/S-116.md`: 66 test cases and 9 open questions |
-| Read `src/` or `tests/`? | Yes | No |
-| Conditions covered | 12 of 12 | 11.5 of 12 (no case for a night logged for tonight) |
-| My four open questions | 1 flagged (the rounding tie), 2 guessed inside tests (the middle of an even number of nights, the "8 h 00 min" format), 1 missed (two entries for one night) | 4 of 4 asked |
+If a condition is missing from one run only, it may be chance. If all three runs miss it, the request doesn't ask for it clearly enough, and that's the line to change.
 
-The plain run's final answer listed one gap, the rounding tie, under "Decisions for you". The other two guesses appear only inside the tests, as expected results.
+## Recap
 
-If your plain run produced a document instead of code, look at where it got its expected results. If it read the source code first, some of its results may describe what the code does today instead of what the story asks for.
+- **Why did you write your list before you saw the agent's answer?** The agent's answer would have changed what you thought of. Then you couldn't use your list to check it.
+- **My first result covered every condition. Why didn't I use it?** It was Python code, and a product owner can't review that. It also read the source code and guessed two answers.
+- **How do you tell a guess from a requirement?** Look for the expected result in the story, or in a document that the story links to. If it isn't there, it's a guess.

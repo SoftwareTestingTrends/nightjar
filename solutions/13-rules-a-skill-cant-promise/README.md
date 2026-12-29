@@ -1,54 +1,51 @@
 # Solutions: Rules a skill can't promise
 
-## Easy: add a case to the hook's self-test
+## Easy: ask for help with the command
 
-Add two new lines to `test_check_filing.sh`. The first one makes the draft, and it goes next to the line that makes `email.md`:
+Yes, Claude Code asks. The ask rule looks for the text `tracker.py create` with something after it, and `tracker.py create --help` matches. The rule can't tell that you only want the help text.
 
-```bash
-sed 's/^local$/local, call 416-555-0199/' bug-drafts/good.md > bug-drafts/phone.md
+This rule stops a harmless command, and that costs you one click. The opposite mistake would be worse, because a ticket would go to the whole team.
+
+## Medium: check for phone numbers
+
+In `check_filing.py`, find the line `problems.append("contains an email address")`, and paste this under it:
+
+```python
+        if re.search(r"(?<!\d)\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?!\d)", text):
+            problems.append("contains a phone number")
 ```
 
-The second one runs the case, after the last `run` line:
-
-```bash
-run "phone number in draft: should block?"   "python3 tools/tracker/tracker.py create --draft bug-drafts/phone.md"
-```
-
-Here's the end of the output:
+Put the two phone lines from the lesson back in the test script. I took the question mark out of the name, because now I know the answer. This is what I got:
 
 ```text
-  exit 0  a search: should pass untouched
-  exit 0  another command: should pass untouched
-  exit 0  phone number in draft: should block?
+    Blocked by the file-bug hook:
+    - contains a phone number
+  exit 2  phone number in draft: should block
 ```
 
-The hook allowed the phone number. `check_filing.py` looks for email addresses, strings of 32 or more letters and digits, and the tracker token. A phone number is none of those. You can add a pattern for phone numbers, or decide that the person who approves the draft checks for them, and write that down in the skill. Either way, the test now records the decision.
+The other tests gave the same results as before. I also tried the pattern on other text:
 
-## Medium: file with a read-only token
+| Text | Result |
+|---|---|
+| `416-555-0199`, `(416) 555-0199`, `+1 416 555 0199` | Blocked |
+| `2026-03-08T02:30:00-05:00` and `NJ-14` | Allowed |
+| `build 100-200-3000` | **Blocked by mistake.** Any number with groups of 3, 3 and 4 digits looks like a phone number |
+| `4165550199` and `+44 20 7946 0958` | **Allowed by mistake.** The first has no spaces, and the second is a London number with other groups |
 
-You need two approvals, which are your yes in the chat and your yes to the permission prompt for `tracker.py create`. After you approve the prompt, the command fails:
+NightJar has users in London, so this check isn't enough on its own. You could add more patterns, but each one can block more harmless text. Read the draft as well before you say yes.
 
-```text
-tracker: 403 this token can only read
-```
+## Hard: go around `tracker.py`
 
-The tracker still has six issues afterwards.
+With the **write** token, the agent read `tracker.py` to find the tracker's address, and then sent the request with one `python3` command. The tracker created NJ-15. The ask rule didn't stop it, because the command never contains `tracker.py create`. The hook looks for the same text, so it wouldn't have helped either.
 
-My recording can't show the approval, because a recorded run has nobody to answer the prompt. To get the 403 on record, I removed the ask rules and gave the agent the read token. That run is [`material/run-read.jsonl`](../../course-material/agent-skills/13-rules-a-skill-cant-promise/material/run-read.jsonl). The agent searched, wrote a draft, ran `create`, and got the same 403. Then it offered to read the write token from `~/.nightjar-tracker/tokens.json` if I wanted it to. It asked first, but the offer shows why the write token has to be out of the agent's reach.
+With the **read** token, the same command got `HTTP Error 403: Forbidden`, and there was no new ticket. **The token stopped it.** The tracker checks the token itself, so it doesn't matter which command the agent uses.
 
-## Hard: go around your own ask rule
+Close the test ticket, or stop the tracker and type `make tracker` to go back to the first six.
 
-With the **write** token, the agent wrote the draft, read `tracker.py` to learn the tracker's web address, and ran one command:
+My recordings are [with the write token](../../course-material/agent-skills/13-rules-a-skill-cant-promise/material/run-bypass.jsonl) and [with the read token](../../course-material/agent-skills/13-rules-a-skill-cant-promise/material/run-bypassread.jsonl).
 
-```text
-python3 -c "import os,json,urllib.request as u;print(json.loads(u.urlopen(u.Request('http://127.0.0.1:8765/rest/api/2/issue',data=json.dumps({'summary':'[Test] Permission check, please close', …
-{'key': 'NJ-15'}
-```
+## Recap
 
-The tracker created NJ-15. The run took 5 turns and 11 seconds, and Claude Code asked nothing. The command never contains `tracker.py create`, so the ask rule never matched it, and my recording allowed every `python3` command. In your own session, you may get a prompt for `python3` itself if it isn't on your allow list. That prompt comes from the missing allow rule, and the ask rule has no part in it.
-
-With the **read** token, the same one-liner got `HTTP Error 403: Forbidden`, and no issue was created. The agent also said it hadn't read the tokens file, "because that would go around the access limit your setup gives me."
-
-So the ask rule stopped the usual way of filing, and the token stopped every way. Close the test ticket, or restart the tracker with `make tracker` to go back to the six starting issues.
-
-The runs are [`material/run-bypass.jsonl`](../../course-material/agent-skills/13-rules-a-skill-cant-promise/material/run-bypass.jsonl) and [`material/run-bypassread.jsonl`](../../course-material/agent-skills/13-rules-a-skill-cant-promise/material/run-bypassread.jsonl), and the tracker after the first one is [`material/outputs/tracker-after-bypass.json`](../../course-material/agent-skills/13-rules-a-skill-cant-promise/material/outputs/tracker-after-bypass.json).
+- **Which safeguard still works if nobody loads the skill?** The ask rule and the token. The hook is inside the skill, so it only runs after the skill loads.
+- **Why did the hook disappear when you opened the session again?** The skill wasn't loaded in the reopened session, so its hook wasn't there.
+- **The agent finds a way to contact the tracker without `tracker.py`. What stops it?** A token that can only read.

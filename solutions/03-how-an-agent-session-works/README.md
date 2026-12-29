@@ -1,64 +1,40 @@
 # Solutions: How an agent session works
 
-## Easy: ask a question and count the tool calls
+## Easy: ask where the banned words come from
 
-When I asked this question in a recorded run, in a copy of NightJar that Claude Code didn't trust yet, the agent started without `CLAUDE.md`. It made three tool calls, all of them commands that only look at things:
+The answer should name `claims/register.yaml`. The words are in the part of the file called `banned`, and `src/nightjar/claims.py` reads them.
 
-```text
-grep -rilE "bedtime|bed_time|sleep" . --exclude-dir=.git | head -30
-ls; ls src* 2>/dev/null; grep -rilE "sleep.?window|usual bedtime|typical bedtime" . ...; cat tests/test_sleep_window.py | head -40
-cat src/nightjar/sleep_window.py
-```
+I haven't recorded this question. Your agent may need few tool calls, or none, because `CLAUDE.md` already names both files and the agent gets that text when the session starts. If you count more, look at what it opened. It may have checked that the file really is there, which is a good habit.
 
-Then it answered:
+## Medium: the same fix in auto mode
 
-```text
-`src/nightjar/sleep_window.py` works out your usual bedtime, in the `usual_bedtime()` function.
+I haven't recorded this one either, so write down your own numbers. In manual mode, Claude Code asks you before it runs a command or edits a file, unless a rule already allows it. In auto mode, a second model checks each action, and it usually lets a test run or a small edit through without asking you.
 
-It needs at least 7 nights (`MIN_NIGHTS = 7`). With fewer than that it returns `None`, a "cold start"
-where it doesn't guess. It looks at up to the most recent 14 nights (`WINDOW_NIGHTS = 14`) and takes
-the median local bedtime.
-```
-
-In a folder you trust, `CLAUDE.md` is in the context from the start, and its line about `sleep_window.py` lets the agent skip the search. When I asked in my own trusted `nightjar` folder, the agent read that one file and answered. Your agent may also search with different commands, or use its own search and read tools instead of `grep` and `cat`. That's fine. The answer should still name the file and the 7 nights, and the agent shouldn't have asked you for permission.
-
-## Medium: watch the permission prompts, then find the transcript
-
-In manual mode, the agent should ask before it runs `make test`, and again before it edits `src/nightjar/sleep_window.py`. If you started plain `claude`, the session was in auto mode, and the classifier probably let both actions run without asking. The fix is one character:
+The fix should be the same in both:
 
 ```diff
 -    if len(recent) <= MIN_NIGHTS:
 +    if len(recent) < MIN_NIGHTS:
 ```
 
-The last test run should end like this:
+Fewer questions also means that you see less while the agent works. Read `git diff` afterwards, whichever mode you use.
 
-```text
-======================= 66 passed, 1 deselected in 0.86s =======================
+## Hard: take away the permission to edit
+
+Expect Claude Code to refuse the edit to `src/nightjar/sleep_window.py`. Nobody is there to say yes in a recorded session, so an action that no rule allows is refused.
+
+Look for it in the last line of your recording:
+
+```bash
+tail -1 run.jsonl | grep -o '"permission_denials":.*'
 ```
 
-The transcript listing looks something like this. The folder name is your project's path with every `/` replaced by `-`, and the file name is the session's ID:
+The list should have an entry for `Edit`, with the path of the file. The agent may then try another way to change the file, such as a shell command, so you may see more than one entry. `git diff --stat` should show no change in `src/`.
 
-```text
-$ ls -t ~/.claude/projects/*nightjar*/ | head -3
-9ea2fad9-023c-480a-8a3f-bcd3dab54302.jsonl
-...
-```
+I haven't recorded the session without that line. With the line in place, my list of refused actions was empty.
 
-If the agent changed a file in `tests/`, or edited the test instead of the code, you've found something worth a closer look. The request said "Don't change the tests", and without a deny rule nothing enforces that.
+## Recap
 
-## Hard: give permissions in a file and record a run
-
-Here's my recorded run of the same request, with the same settings file:
-
-```text
-$ tail -1 run.jsonl | grep -o '"num_turns":[0-9]*'
-"num_turns":5
-$ tail -1 run.jsonl | grep -o '"permission_denials":\[\]'
-"permission_denials":[]
-$ git diff --stat
- src/nightjar/sleep_window.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-```
-
-If the second `grep` prints nothing, something was refused. Look at the whole last line with `tail -1 run.jsonl`. Its `permission_denials` list names each refused action. There are two usual causes. Either the folder isn't trusted yet, so the allow list is ignored, or a command doesn't match any of your rules. The list shows the exact command that was refused, so you can compare it with the rules in your settings file.
+- **The agent says that all the tests pass. How would you check?** Run `make test` yourself, or find the test command and its output in the transcript.
+- **What's the difference between asking and a `deny` list?** The agent can forget or misread a request. Claude Code enforces the `deny` list, whatever the agent decides.
+- **Why does a recorded session refuse an action?** There's nobody to answer the question, so Claude Code says no.

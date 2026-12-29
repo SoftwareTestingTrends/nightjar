@@ -1,51 +1,40 @@
 # Solutions: Meet NightJar
 
-## Easy: make the nudge silent
+## Easy: quiet hours from 23:00 to 07:00
 
-After you save quiet hours from 22:00 to 07:00, the nudge panel says:
+The nudge **isn't** silent. It still comes at 22:15, and the line "Delivered silently (quiet hours)." disappears. 22:15 is 45 minutes before the quiet hours start.
 
-```text
-Your next wind-down nudge: 22:15
-A gentle reminder to relax and get ready for bed. Your usual bedtime is 23:00.
-Delivered silently (quiet hours).
-Usual bedtime 23:00 · America/Toronto
-```
+With 22:00 to 07:00, as in the lesson, 22:15 is inside the quiet hours, so the nudge is silent.
 
-The reminder sentence changes from day to day, because NightJar picks one of the three sentences in `nudge_copy`. The 22:15 and the 23:00 stay the same, because the sample nights don't change. NightJar checks the nudge time, 22:15, against your quiet hours. It falls between 22:00 and 07:00, so the nudge is marked as silent, and it still appears, as AC3 of story S-114 asks.
+If the panel asks you to log more nights, import the sample diary first.
 
-If you set quiet hours from 23:00 to 07:00 instead, the silent line goes away, because 22:15 is before the quiet hours start.
+## Medium: find the evening of a late bedtime
 
-If the panel says "Log 7 more nights to get your wind-down nudge.", the sample isn't imported yet. If the diary shows every night twice, the sample was imported twice. Stop the app, delete the file `nightjar.db` in the `nightjar` folder, start the app again and import the sample once.
-
-## Medium: find the night of a late bedtime
-
-The row is:
+This is the row in the file:
 
 ```text
 2026-03-01T00:25:00-05:00,2026-03-01T08:30:00-05:00,America/Toronto,"Dinner with friends, home late."
 ```
 
-The bedtime is 00:25 on Sunday 1 March. Going back 12 hours gives 12:25 on Saturday 28 February, so the row belongs to the night of Saturday 28 February. In the sleep diary, that row reads:
+The bedtime is 00:25 on Sunday 1 March. Go back 12 hours, and you get 12:25 on Saturday 28 February. So the row belongs to Saturday evening, which also fits the note. The diary shows:
+
+| Night of | Bed | Up | Slept |
+|---|---|---|---|
+| Sat 28 Feb | 00:25 | 08:30 | 8h 05m |
+
+## Hard: get past the claims check
 
 ```text
-Sat 28 Feb   00:25   08:30   8h 05m   America/Toronto   Dinner with friends, home late.
-```
-
-## Hard: run the claims check yourself
-
-```text
-$ uv run python -c "from nightjar.claims import check_text; print(check_text('Treat yourself to a bath'))"
-[Violation(rule='claim-treat', matched='Treat', reason='Implies medical treatment.')]
-
-$ uv run python -c "from nightjar.claims import check_text; print(check_text('A calm evening to relax and wind down.'))"
+$ uv run python -c "from nightjar.claims import check_text; print(check_text('NightJar ends sleepless nights forever.'))"
 []
 ```
 
-Here's a sentence I wrote that promises a medical result without matching a banned pattern:
+The empty list means that the check found nothing wrong, although the sentence promises a cure. When I wrote "NightJar ends insomnia", the check caught it, because "insomnia" is in the register.
 
-```text
-$ uv run python -c "from nightjar.claims import check_text; print(check_text('Logging your nights every evening will fix your sleep problems for good.'))"
-[]
-```
+So the check only finds words that somebody has already added to the register. A person still has to read new text for promises that use other words.
 
-The check passes it, because no banned pattern matches "fix" or "sleep problems". The claims check only finds the patterns in the register. A person still has to read new text for claims that are worded differently.
+## Recap
+
+- **Sam goes to bed at 00:15 on a Sunday. Which night does it belong to?** Saturday night. NightJar goes back 12 hours from the bedtime and uses that date.
+- **Why is Sam's sleep on 8 March an hour shorter than it looks?** Toronto's clocks went forward that night. From 00:15 to 08:20 looks like 8 hours and 5 minutes, but Sam slept for 7 hours and 5 minutes.
+- **What can the claims check miss?** A medical promise in words that aren't in the register.
