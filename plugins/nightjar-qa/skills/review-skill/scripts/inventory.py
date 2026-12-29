@@ -113,7 +113,9 @@ for name in (".claude-plugin/plugin.json", "plugin.json"):
         except json.JSONDecodeError:
             pass
 for skill in sorted(ROOT.rglob("SKILL.md")):
-    if "hooks" in frontmatter(skill.read_text(errors="replace")):
+    # frontmatter() skips keys with nested values, and hooks is always one of those.
+    head = re.match(r"---\n.*?\n---\n", skill.read_text(errors="replace"), re.S)
+    if head and re.search(r"^hooks:", head.group(), re.M):
         auto.append(f"{rel(skill)}: frontmatter hooks")
 print(
     "\n".join(f"- {a}" for a in auto)
