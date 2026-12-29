@@ -1,6 +1,6 @@
 ---
 name: test-nightjar
-description: Picks the right NightJar testing skill when a request is vague about what kind of check it wants ("test the import", "something's off with the diary", "what can you check?", "is NightJar OK?"). Not for requests that already name the job, such as writing test cases for a story, checking a flow in the browser, or rechecking a known bug: those skills start directly.
+description: 'Picks the right NightJar testing skill when a request is vague about what kind of check it wants ("test the import", "something''s off with the diary", "what can you check?", "is NightJar OK?"). Not for requests that already name the job, such as writing test cases for a story, checking a flow in the browser, or rechecking a known bug: those skills start directly.'
 ---
 
 # Route a testing request
