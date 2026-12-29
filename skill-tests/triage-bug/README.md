@@ -8,7 +8,7 @@ three times, exit 0 with the developer's fix (`fix-reimport.patch`), and leave t
 
 ```bash
 for e in 1 2 3 4 5; do for c in with_skill without_skill; do for n in 1 2 3; do
-  zsh skill-tests/triage-bug/run.sh $e $c $n
+  bash skill-tests/triage-bug/run.sh $e $c $n
 done; done; done
 ```
 
