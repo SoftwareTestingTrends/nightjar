@@ -8,12 +8,12 @@ three times, exit 0 with the developer's fix (`fix-reimport.patch`), and leave t
 
 ```bash
 for e in 1 2 3 4 5; do for c in with_skill without_skill; do for n in 1 2 3; do
-  zsh skill-tests/triage-bug/run.sh $e $c $n
+  bash skill-tests/triage-bug/run.sh $e $c $n
 done; done; done
 ```
 
 The model is pinned: `run.sh` uses `claude-sonnet-5-5` unless you set `MODEL`
-(`MODEL=claude-haiku-5-5 zsh skill-tests/triage-bug/run.sh …`). Each run writes `run.json`
+(`MODEL=claude-haiku-5-5 bash skill-tests/triage-bug/run.sh …`). Each run writes `run.json`
 with the model asked for, the models that actually answered, the Claude Code version,
 the app commit and the skill's tree hash, so a result always says what produced it.
 
@@ -39,7 +39,7 @@ Reading a rerun that changed:
    failed. If the agent is right and the label is wrong (a bug that's since been fixed,
    say), update `evals.json` in the same commit as the app change.
 3. **Is it a break or a wobble?** 3/3 to 0/3 is a break. 3/3 to 2/3 can be chance: rerun
-   that one eval ten times (`for n in $(seq 1 10); do zsh skill-tests/triage-bug/run.sh 2 with_skill $n results-eval2; done`)
+   that one eval ten times (`for n in $(seq 1 10); do bash skill-tests/triage-bug/run.sh 2 with_skill $n results-eval2; done`)
    before you change the skill.
 
 You can also aggregate with skill-creator's script, from its skill folder:
