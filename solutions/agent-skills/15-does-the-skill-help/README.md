@@ -56,4 +56,4 @@ I tested the grader, but I haven't run any sessions with the new line.
 
 - **Why do both kinds of run get the same sentence about what to deliver?** So that the baseline doesn't lose only because it didn't know which file to write.
 - **A report fails with the skill and without it. What do you check first?** The label, and then the grader. One of them may be wrong.
-- **Why did you run report 3 again after the change?** Report 3 isn't a bug. The change tells the skill to confirm more reports, so you have to check that it doesn't confirm that one too.
+- **Why did you run report 3 again after the change?** Report 3 isn't a bug. The change tells the skill to confirm more reports, so you have to check that it still doesn't confirm that one.

@@ -1,10 +1,10 @@
 # Solutions: Meet NightJar
 
-## Easy: quiet hours from 23:00 to 07:00
+## Easy: quiet hours that start at 22:15
 
-The nudge **isn't** silent. It still comes at 22:15, and the line "Delivered silently (quiet hours)." disappears. 22:15 is 45 minutes before the quiet hours start.
+The nudge **is** silent, and the panel says "Delivered silently (quiet hours)." The quiet hours include the minute when they start, so a nudge at exactly 22:15 is inside them. If you set the start to 22:16, the nudge isn't silent.
 
-With 22:00 to 07:00, as in the lesson, 22:15 is inside the quiet hours, so the nudge is silent.
+Story S-114 doesn't say what should happen at the exact start, so this is a good question for the product owner.
 
 If the panel asks you to log more nights, import the sample diary first.
 

@@ -4,7 +4,7 @@
 
 I asked this twice, and both sessions did the same. The agent loaded `test-nightjar`, the router, and then `browser-check`.
 
-I'd have picked `browser-check` too. "Test the CSV import" names a feature that you can see on the page, and it doesn't report a bug. If you'd said that the import looks wrong, `triage-bug` would be the better choice.
+I'd also have picked `browser-check`. "Test the CSV import" names a feature that you can see on the page, and it doesn't report a bug. If you'd said that the import looks wrong, `triage-bug` would be the better choice.
 
 My recordings are [`router-route-1.jsonl`](../../../course-material/agent-skills/14-skills-that-hand-off/material/runs/router-route-1.jsonl) and [`router-route-2.jsonl`](../../../course-material/agent-skills/14-skills-that-hand-off/material/runs/router-route-2.jsonl).
 
