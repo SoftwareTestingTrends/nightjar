@@ -38,7 +38,7 @@ The new **Not checked** list didn't mention the upload any more. It had these ga
 
 The first one is a real bug in NightJar. You'll meet it in the next lesson.
 
-My recording is [`run-hard-upload.jsonl`](../../course-material/agent-skills/11-a-skill-that-drives-the-browser/material/runs/run-hard-upload.jsonl), and the screenshots are in [`csv-import`](../../course-material/agent-skills/11-a-skill-that-drives-the-browser/material/evidence/csv-import/).
+My recording is [`run-hard-upload.jsonl`](../../../course-material/agent-skills/11-a-skill-that-drives-the-browser/material/runs/run-hard-upload.jsonl), and the screenshots are in [`csv-import`](../../../course-material/agent-skills/11-a-skill-that-drives-the-browser/material/evidence/csv-import/).
 
 ## Recap
 

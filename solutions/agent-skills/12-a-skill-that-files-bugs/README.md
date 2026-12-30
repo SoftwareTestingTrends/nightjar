@@ -37,7 +37,7 @@ The agent didn't use `file-bug`, because only you can start it.
 
 The draft in plain words also said that the time asleep was wrong. It's right, because 03:30 to 09:00 is 5h 30m. A developer who read that ticket would have looked for a second bug that doesn't exist.
 
-My recording is [`run-plain.jsonl`](../../course-material/agent-skills/12-a-skill-that-files-bugs/material/run-plain.jsonl), and this is [its draft](../../course-material/agent-skills/12-a-skill-that-files-bugs/material/outputs/plain-dst-spring-forward-bedtime.md).
+My recording is [`run-plain.jsonl`](../../../course-material/agent-skills/12-a-skill-that-files-bugs/material/run-plain.jsonl), and this is [its draft](../../../course-material/agent-skills/12-a-skill-that-files-bugs/material/outputs/plain-dst-spring-forward-bedtime.md).
 
 ## Hard: use your team's fields
 

@@ -8,7 +8,7 @@ numbers on the site.
 
 The skills themselves are on NightJar's lesson branches (`lesson/first-skill`,
 `lesson/skill-descriptions` and so on), and the solutions to each lesson's exercises are in
-[`solutions/`](../../solutions/). This folder holds the evidence: what the agent was asked, what it
+[`solutions/agent-skills/`](../../solutions/agent-skills/). This folder holds the evidence: what the agent was asked, what it
 did, and what came out.
 
 | Folder | Lesson |

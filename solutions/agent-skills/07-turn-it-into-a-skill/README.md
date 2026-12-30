@@ -10,11 +10,11 @@ I haven't recorded the finished skill on S-116, but I have scored the longer req
 | Conditions covered | 11.5 of 12 |
 | Open questions | All four of mine were asked |
 
-Your result should be close, because the steps in the skill came from that request. If you find Python code in the document, check that the skill loaded. My list is in [`S-116-reference.md`](../../course-material/agent-skills/06-get-it-working-in-a-session-first/material/S-116-reference.md).
+Your result should be close, because the steps in the skill came from that request. If you find Python code in the document, check that the skill loaded. My list is in [`S-116-reference.md`](../../../course-material/agent-skills/06-get-it-working-in-a-session-first/material/S-116-reference.md).
 
 ## Medium: a story of your own
 
-My story is [`S-120.md`](../../course-material/agent-skills/07-turn-it-into-a-skill/material/S-120.md). It says that each night has a **Delete** button, that a confirmation asks "Delete this night?", and that the diary, the usual bedtime and the nudge no longer count the night afterwards.
+My story is [`S-120.md`](../../../course-material/agent-skills/07-turn-it-into-a-skill/material/S-120.md). It says that each night has a **Delete** button, that a confirmation asks "Delete this night?", and that the diary, the usual bedtime and the nudge no longer count the night afterwards.
 
 I left out two things on purpose. The story doesn't say what happens to the weekly summary and the CSV export, or whether you can undo a deletion.
 

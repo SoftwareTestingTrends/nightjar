@@ -42,7 +42,7 @@ With the **read** token, the same command got `HTTP Error 403: Forbidden`, and t
 
 Close the test ticket, or stop the tracker and type `make tracker` to go back to the first six.
 
-My recordings are [with the write token](../../course-material/agent-skills/13-rules-a-skill-cant-promise/material/run-bypass.jsonl) and [with the read token](../../course-material/agent-skills/13-rules-a-skill-cant-promise/material/run-bypassread.jsonl).
+My recordings are [with the write token](../../../course-material/agent-skills/13-rules-a-skill-cant-promise/material/run-bypass.jsonl) and [with the read token](../../../course-material/agent-skills/13-rules-a-skill-cant-promise/material/run-bypassread.jsonl).
 
 ## Recap
 

@@ -14,7 +14,7 @@ The proposed answers didn't disappear in my run. The document had 32 test cases 
 
 One criterion got 7 test cases, which is over the limit of 5. I can't say that the missing line caused it, because one of my normal runs had 8.
 
-My version without the line is [`B-without-proposal-line.md`](../../course-material/agent-skills/09-writing-instructions-an-agent-follows/material/versions/B-without-proposal-line.md). I kept the line in the skill, because its reason helps the next person who edits it.
+My version without the line is [`B-without-proposal-line.md`](../../../course-material/agent-skills/09-writing-instructions-an-agent-follows/material/versions/B-without-proposal-line.md). I kept the line in the skill, because its reason helps the next person who edits it.
 
 ## Hard: a "Who reads this" section of your own
 

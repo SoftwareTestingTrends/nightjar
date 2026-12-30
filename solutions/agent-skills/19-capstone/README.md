@@ -29,7 +29,7 @@ My script is [`run_repro.py`](run_repro.py). To try it, copy it into the plugin:
 
 ```bash
 mkdir -p plugins/nightjar-qa/skills/verify-fix/scripts
-git show origin/main:solutions/19-capstone/run_repro.py > plugins/nightjar-qa/skills/verify-fix/scripts/run_repro.py
+git show origin/main:solutions/agent-skills/19-capstone/run_repro.py > plugins/nightjar-qa/skills/verify-fix/scripts/run_repro.py
 ```
 
 I ran it on D-2 from my own session, before the fix:

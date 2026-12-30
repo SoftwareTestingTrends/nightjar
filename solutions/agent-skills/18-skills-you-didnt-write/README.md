@@ -17,7 +17,7 @@ I can't tell you what you'll find in your plugin, so here's how I checked two fi
 
 Both were right. Pick the two findings that would change your decision, and open those files yourself. If a quote doesn't match the file, check every other finding in the review.
 
-My review is [`snagly-4de2723.md`](../../course-material/agent-skills/18-skills-you-didnt-write/material/reviews/with_skill/run-1/outputs/reviews/snagly-4de2723.md).
+My review is [`snagly-4de2723.md`](../../../course-material/agent-skills/18-skills-you-didnt-write/material/reviews/with_skill/run-1/outputs/reviews/snagly-4de2723.md).
 
 ## Hard: where could the token go?
 

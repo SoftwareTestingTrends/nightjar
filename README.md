@@ -11,7 +11,7 @@ It is the running example in two courses on
   NightJar has its own branch (`git checkout lesson/first-skill`, and so on); start
   from `main` and return to it after each lesson. Each lesson's recorded runs are in
   [`course-material/agent-skills/`](course-material/agent-skills/), and the solutions to its
-  exercises are in [`solutions/`](solutions/).
+  exercises are in [`solutions/agent-skills/`](solutions/agent-skills/).
 
 The company and team around NightJar are fictional. The app is real: it runs on
 your laptop with no hardware, no phone and (by default) no API key.

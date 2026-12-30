@@ -6,7 +6,7 @@ I asked this twice, and both sessions did the same. The agent loaded `test-night
 
 I'd have picked `browser-check` too. "Test the CSV import" names a feature that you can see on the page, and it doesn't report a bug. If you'd said that the import looks wrong, `triage-bug` would be the better choice.
 
-My recordings are [`router-route-1.jsonl`](../../course-material/agent-skills/14-skills-that-hand-off/material/runs/router-route-1.jsonl) and [`router-route-2.jsonl`](../../course-material/agent-skills/14-skills-that-hand-off/material/runs/router-route-2.jsonl).
+My recordings are [`router-route-1.jsonl`](../../../course-material/agent-skills/14-skills-that-hand-off/material/runs/router-route-1.jsonl) and [`router-route-2.jsonl`](../../../course-material/agent-skills/14-skills-that-hand-off/material/runs/router-route-2.jsonl).
 
 ## Medium: report the clock bug
 
@@ -33,7 +33,7 @@ My script is [`check_ledger.py`](check_ledger.py). It reads the list of statuses
 
 ```bash
 mkdir -p .claude/skills/verify-fix/scripts
-git show origin/main:solutions/14-skills-that-hand-off/check_ledger.py > .claude/skills/verify-fix/scripts/check_ledger.py
+git show origin/main:solutions/agent-skills/14-skills-that-hand-off/check_ledger.py > .claude/skills/verify-fix/scripts/check_ledger.py
 ```
 
 First I ran it on a good ledger, and then I changed `confirmed` to `broken`:

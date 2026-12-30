@@ -16,7 +16,7 @@ This is mine:
 My quiet hours are 21:00 to 07:00, and tonight's nudge at 22:15 says "Delivered silently (quiet hours)". I nearly missed it. Shouldn't it make a sound?
 ```
 
-It isn't a bug. AC3 of S-114 says that the nudge is silent during quiet hours. I also checked it in NightJar with [a short script](../../course-material/agent-skills/15-does-the-skill-help/material/hard/label-check.py). With those quiet hours, the nudge at 22:15 is silent, and without them it isn't.
+It isn't a bug. AC3 of S-114 says that the nudge is silent during quiet hours. I also checked it in NightJar with [a short script](../../../course-material/agent-skills/15-does-the-skill-help/material/hard/label-check.py). With those quiet hours, the nudge at 22:15 is silent, and without them it isn't.
 
 | Run | Checks passed | Time |
 |---|---|---|

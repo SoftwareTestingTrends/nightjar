@@ -23,7 +23,7 @@ I let it run on twice more. One run read the story and answered in the chat. The
 
 The request names a file, so the agent opened that file first. The test only looks at the first step, so it counts that as a failure. For this request, a list in the chat is a good answer too. I'd change what I expect and keep the description. If your team always wants a document, change the description, and test every request again.
 
-The full output is in [`v3-train.txt`](../../course-material/agent-skills/08-the-description-decides-when-it-runs/material/results/v3-train.txt).
+The full output is in [`v3-train.txt`](../../../course-material/agent-skills/08-the-description-decides-when-it-runs/material/results/v3-train.txt).
 
 ## Hard: a description for your own work
 
