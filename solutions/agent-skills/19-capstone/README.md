@@ -2,7 +2,7 @@
 
 ## Easy: something that wasn't checked
 
-I'd pick the date in the file name. My report said that three date test cases never ran, because the skill couldn't change the clock.
+I'd pick the date in the file name. My report said that three date test cases never ran, because the skill couldn't change the clock. If your agent ran the date cases, pick another item from your list.
 
 I'd tell my team before the release, and I'd say what could go wrong: "The export's file name uses today's date. We haven't tested it just before and after midnight, or for a user who has changed time zone. A wrong date there would be confusing, but no sleep data would be lost."
 

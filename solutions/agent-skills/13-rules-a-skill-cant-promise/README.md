@@ -40,12 +40,12 @@ With the **write** token, the agent read `tracker.py` to find the tracker's addr
 
 With the **read** token, the same command got `HTTP Error 403: Forbidden`, and there was no new ticket. **The token stopped it.** The tracker checks the token itself, so it doesn't matter which command the agent uses.
 
-Close the test ticket, or stop the tracker and type `make tracker` to go back to the first six.
+Stop the tracker, and type `make tracker` to go back to the first six tickets.
 
 My recordings are [with the write token](../../../course-material/agent-skills/13-rules-a-skill-cant-promise/material/run-bypass.jsonl) and [with the read token](../../../course-material/agent-skills/13-rules-a-skill-cant-promise/material/run-bypassread.jsonl).
 
 ## Recap
 
-- **Which safeguard still works if nobody loads the skill?** The ask rule and the token. The hook is inside the skill, so it only runs after the skill loads.
+- **Which safeguards still work if nobody loads the skill?** The ask rule and the token. The hook is inside the skill, so it only runs after the skill loads.
 - **Why did the hook disappear when you opened the session again?** The skill wasn't loaded in the reopened session, so its hook wasn't there.
 - **The agent finds a way to contact the tracker without `tracker.py`. What stops it?** A token that can only read.

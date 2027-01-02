@@ -33,7 +33,7 @@ Here's an example for a skill that writes release notes. I wrote the requests fi
 |---|---|
 | `write the release notes for 2.4` | Yes |
 | `what changed since the last release? I need to tell support` | Yes |
-| `summarise this sprint's tickets for customers` | Yes |
+| `summarize this sprint's tickets for customers` | Yes |
 | `add a line to CHANGELOG.md for my fix` | No |
 | `is 2.4 ready to release?` | No |
 | `write a commit message` | No |

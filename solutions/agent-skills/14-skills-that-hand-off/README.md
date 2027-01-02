@@ -36,7 +36,7 @@ mkdir -p .claude/skills/verify-fix/scripts
 git show origin/main:solutions/agent-skills/14-skills-that-hand-off/check_ledger.py > .claude/skills/verify-fix/scripts/check_ledger.py
 ```
 
-First I ran it on a good ledger, and then I changed `confirmed` to `broken`:
+First I ran it on a good ledger, and then I changed the status of D-1 to `broken`:
 
 ```text
 $ python3 .claude/skills/verify-fix/scripts/check_ledger.py

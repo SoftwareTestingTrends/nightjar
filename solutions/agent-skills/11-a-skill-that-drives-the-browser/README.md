@@ -7,6 +7,8 @@ $ python3 .claude/skills/browser-check/scripts/with_app.py --csv data/browser-ch
       <p class="big" data-testid="nudge-cold-start">Log 3 more nights to get your wind-down nudge.</p>
 ```
 
+You'll also see the line that says where NightJar is running.
+
 NightJar needs 7 nights before it can work out a usual bedtime. The file has 4, so it asks for **3** more. In Part 1, the database was empty, and it asked for 7.
 
 ## Medium: ask for the wrong number
