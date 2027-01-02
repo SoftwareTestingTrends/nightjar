@@ -7,11 +7,12 @@ It is the running example in two courses on
 - [**Who Tests the Tests? Quality Engineering in the AI-Native SDLC**](https://softwaretestingtrends.com/courses/5d5b9470-037f-4eb4-9035-d60347980d2c).
   Each lesson's recorded runs, scripts and outputs are in [`course-material/`](course-material/).
 - [**Teach the Agent to Test: Building Agent Skills for QA**](https://softwaretestingtrends.com/courses).
-  You build testing skills for NightJar, lesson by lesson. Each lesson that changes
-  NightJar has its own branch (`git checkout lesson/first-skill`, and so on); start
-  from `main` and return to it after each lesson. Each lesson's recorded runs are in
+  You build testing skills for NightJar, lesson by lesson. Start each lesson with the
+  commands in the lesson. From lesson 6, most lessons have you create your own branch, so your
+  work stays separate from mine. Each lesson's recorded runs are in
   [`course-material/agent-skills/`](course-material/agent-skills/), and the solutions to its
   exercises are in [`solutions/agent-skills/`](solutions/agent-skills/).
+  [Lesson branches](#lesson-branches) shows which branch holds the finished work of each lesson.
 
 The company and team around NightJar are fictional. The app is real: it runs on
 your laptop with no hardware, no phone and (by default) no API key.
@@ -66,6 +67,30 @@ make e2e     # Playwright: add a night in a real browser, see the nudge
 make evals   # coach evals (mock by default)
 ```
 
+## Lesson branches
+
+**Teach the Agent to Test** uses these branches. Lessons that aren't in the table don't have a branch of their own.
+Lesson 3 starts from its branch. The others hold the finished work of the lesson, so you can compare it with yours.
+
+| Lesson | Branch |
+|---|---|
+| 3 | [`lesson/agent-loop-demo`](https://github.com/SoftwareTestingTrends/nightjar/tree/lesson/agent-loop-demo) |
+| 7 | [`lesson/first-skill`](https://github.com/SoftwareTestingTrends/nightjar/tree/lesson/first-skill) |
+| 8 | [`lesson/skill-descriptions`](https://github.com/SoftwareTestingTrends/nightjar/tree/lesson/skill-descriptions) |
+| 9 | [`lesson/skill-instructions`](https://github.com/SoftwareTestingTrends/nightjar/tree/lesson/skill-instructions) |
+| 10 | [`lesson/scripts-and-references`](https://github.com/SoftwareTestingTrends/nightjar/tree/lesson/scripts-and-references) |
+| 11 | [`lesson/browser-skill`](https://github.com/SoftwareTestingTrends/nightjar/tree/lesson/browser-skill) |
+| 12 and 13 | [`lesson/bug-filing`](https://github.com/SoftwareTestingTrends/nightjar/tree/lesson/bug-filing) |
+| 14 | [`lesson/handoffs`](https://github.com/SoftwareTestingTrends/nightjar/tree/lesson/handoffs) |
+| 15 | [`lesson/skill-evals`](https://github.com/SoftwareTestingTrends/nightjar/tree/lesson/skill-evals) |
+| 16 | [`lesson/test-it-again`](https://github.com/SoftwareTestingTrends/nightjar/tree/lesson/test-it-again) |
+| 17 | [`lesson/share-it`](https://github.com/SoftwareTestingTrends/nightjar/tree/lesson/share-it) |
+| 18 | [`lesson/skills-you-didnt-write`](https://github.com/SoftwareTestingTrends/nightjar/tree/lesson/skills-you-didnt-write) |
+| 19 | [`lesson/capstone`](https://github.com/SoftwareTestingTrends/nightjar/tree/lesson/capstone) |
+
+**Who Tests the Tests?** uses `lesson/agent-loop-demo`, `lesson/enforcing-rules`,
+`lesson/failing-test-first` and `lesson/capstone-lead-time`.
+
 ## Where things are
 
 | Path | What |
@@ -74,6 +99,8 @@ make evals   # coach evals (mock by default)
 | `tests/` | pytest; test names carry trace ids like `T_114_2` |
 | `evals/` | coach eval cases (`cases/*.yaml`) and `run_evals.py` |
 | `docs/` | requirements, story S-114, claims policy, traceability |
+| `course-material/` | recorded runs, scripts and outputs for both courses |
+| `solutions/` | exercise solutions |
 | `CLAUDE.md` / `AGENTS.md` | instructions for coding agents |
 
 Environment variables: `NIGHTJAR_DB` (default `nightjar.db`), `NIGHTJAR_COACH`
